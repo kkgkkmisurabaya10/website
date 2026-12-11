@@ -2395,6 +2395,42 @@ const ADMIN_WA_NUMBER = '6285895283075';
     function openAjuanPjModal() { openModal('ajuanPjModal'); }
     function openResetPasswordModal() { openModal('resetPasswordModal'); }
 
+    function buildAjuanPjWaLink(p) {
+      const pesan = [
+        `Assalamu'alaikum Wr. Wb. Admin KKGMI Surabaya 10.`,
+        `Saya mengajukan pendaftaran akun *PJ / Koordinator Mapel Buku Ajar*:`,
+        ``,
+        `• *Nama Lengkap:* ${p.nama_lengkap}`,
+        `• *Asal Madrasah:* ${p.madrasah}`,
+        `• *No. WhatsApp:* ${p.no_wa}`,
+        `• *Username Usulan:* ${p.username_usulan}`,
+        `• *Mapel Diajukan:* ${p.mapel_ajuan}`,
+        `• *Jenjang Kelas:* Kelas ${p.kelas_ajuan}`,
+        `• *Pengalaman:* ${p.alasan_pengalaman || '-'}`,
+        ``,
+        `Mohon berkenan untuk diverifikasi. Terima kasih.`
+      ].join('\n');
+      return `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    function sendAjuanPjToWaAdmin() {
+      const checkedKelas = Array.from(document.querySelectorAll('input[name="ajuKelasItem"]:checked')).map(c => c.value);
+      const payload = {
+        nama_lengkap: document.getElementById('ajuNama').value.trim(),
+        madrasah: document.getElementById('ajuMadrasah').value.trim(),
+        no_wa: document.getElementById('ajuWa').value.trim(),
+        username_usulan: document.getElementById('ajuUsername').value.trim(),
+        mapel_ajuan: document.getElementById('ajuMapel').value,
+        kelas_ajuan: checkedKelas.join(',') || '-',
+        alasan_pengalaman: document.getElementById('ajuAlasan').value.trim()
+      };
+      if (!payload.nama_lengkap || !payload.madrasah) {
+        Swal.fire('Lengkapi Data', 'Isi minimal Nama Lengkap dan Asal Madrasah sebelum mengirim ke WhatsApp.', 'warning');
+        return;
+      }
+      window.open(buildAjuanPjWaLink(payload), '_blank', 'noopener');
+    }
+
     async function handleAjuanPjSubmit(e) {
       e.preventDefault();
       const checkedKelas = Array.from(document.querySelectorAll('input[name="ajuKelasItem"]:checked')).map(c => c.value);
@@ -2413,17 +2449,58 @@ const ADMIN_WA_NUMBER = '6285895283075';
         alasan_pengalaman: document.getElementById('ajuAlasan').value.trim()
       };
       try {
-        const res = await callApi('submitAjuanPj', { payload });
+        const res = await callApi('submitAjuanPj', { payload }, 'Mengirim ajuan akun PJ...');
         if (res.status === 'success') {
+          const waUrl = buildAjuanPjWaLink(payload);
           closeModal('ajuanPjModal');
           e.target.reset();
-          Swal.fire('Ajuan Terkirim', res.message, 'success');
+          const confirmWa = await Swal.fire({
+            title: 'Ajuan PJ Berhasil Tercatat!',
+            text: res.message + ' Klik tombol hijau di bawah untuk langsung mengirim konfirmasi ke WhatsApp Admin (085895283075).',
+            icon: 'success',
+            showCancelButton: true,
+            confirmButtonColor: '#059669',
+            confirmButtonText: '<i class="fa-brands fa-whatsapp mr-1"></i> Kirim WA ke 085895283075',
+            cancelButtonText: 'Tutup'
+          });
+          if (confirmWa.isConfirmed) {
+            window.open(waUrl, '_blank', 'noopener');
+          }
         } else {
           Swal.fire('Gagal Mengirim Ajuan', res.message, 'error');
         }
       } catch (err) {
         Swal.fire('Kesalahan', err.message, 'error');
       }
+    }
+
+    function buildResetPwdWaLink(p) {
+      const pesan = [
+        `Assalamu'alaikum Wr. Wb. Admin KKGMI Surabaya 10.`,
+        `Saya mengajukan *Reset Password Akun Portal CP-ATP*:`,
+        ``,
+        `• *Username:* ${p.username}`,
+        `• *No. WhatsApp Terdaftar:* ${p.no_wa}`,
+        `• *Asal Madrasah:* ${p.madrasah || '-'}`,
+        `• *Password Baru Usulan:* ${p.password_baru_usulan}`,
+        ``,
+        `Mohon konfirmasi/persetujuannya. Terima kasih.`
+      ].join('\n');
+      return `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    function sendResetPwdToWaAdmin() {
+      const payload = {
+        username: document.getElementById('rstUsername').value.trim(),
+        no_wa: document.getElementById('rstWa').value.trim(),
+        madrasah: document.getElementById('rstMadrasah').value.trim(),
+        password_baru_usulan: document.getElementById('rstNewPwd').value.trim()
+      };
+      if (!payload.username || !payload.no_wa) {
+        Swal.fire('Lengkapi Data', 'Isi Username dan Nomor WhatsApp terlebih dahulu.', 'warning');
+        return;
+      }
+      window.open(buildResetPwdWaLink(payload), '_blank', 'noopener');
     }
 
     async function handleResetPasswordSubmit(e) {
@@ -2435,11 +2512,23 @@ const ADMIN_WA_NUMBER = '6285895283075';
         password_baru_usulan: document.getElementById('rstNewPwd').value.trim()
       };
       try {
-        const res = await callApi('requestResetPassword', { payload });
+        const res = await callApi('requestResetPassword', { payload }, 'Memproses reset kata sandi...');
         if (res.status === 'success') {
+          const waUrl = buildResetPwdWaLink(payload);
           closeModal('resetPasswordModal');
           e.target.reset();
-          Swal.fire('Reset Password Diproses', res.message, 'success');
+          const confirmWa = await Swal.fire({
+            title: 'Permintaan Reset Sandi Diproses',
+            text: res.message + ' Anda juga dapat mengirim pemberitahuan ke WhatsApp Admin (085895283075).',
+            icon: 'success',
+            showCancelButton: true,
+            confirmButtonColor: '#059669',
+            confirmButtonText: '<i class="fa-brands fa-whatsapp mr-1"></i> Kirim WA ke 085895283075',
+            cancelButtonText: 'Tutup'
+          });
+          if (confirmWa.isConfirmed) {
+            window.open(waUrl, '_blank', 'noopener');
+          }
         } else {
           Swal.fire('Gagal Reset Password', res.message, 'error');
         }
