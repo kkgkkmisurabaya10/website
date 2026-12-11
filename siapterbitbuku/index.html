@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Portal CP & ATP Buku Ajar — KKGMI Surabaya 10</title>
-  <meta name="description" content="Media Kolaborasi Pengumpulan Capaian Pembelajaran (CP) dan Alur Tujuan Pembelajaran (ATP) Rujukan Penyusunan Buku Ajar Madrasah Ibtidaiyah KKGMI Surabaya 10." />
-  <link rel="icon" type="image/x-icon" href="https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc" />
+  <title>Portal CP, ATP & Distribusi Materi Buku Ajar — KKGMI Surabaya 10</title>
+  <meta name="description" content="Media Kolaborasi Pengumpulan CP, ATP, dan Distribusi Materi Rujukan Penyusunan Buku Ajar Madrasah Ibtidaiyah KKGMI Surabaya 10." />
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc" />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Amiri (Untuk Teks Arab/Hijaiyah) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS & Font Awesome & SweetAlert2 -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -35,12 +33,6 @@
               700: '#047857',
               800: '#065f46',
               900: '#064e3b'
-            },
-            ceria: {
-              amber: '#f59e0b',
-              sky: '#0284c7',
-              coral: '#f97316',
-              cream: '#fffbeb'
             }
           }
         }
@@ -68,7 +60,7 @@
         radial-gradient(at 70% 85%, rgba(2, 132, 199, 0.30) 0px, transparent 50%);
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -79,26 +71,25 @@
       transform: translateY(-3px);
       box-shadow: 0 14px 28px -10px rgba(6, 78, 59, 0.16);
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #059669; }
 
     /* =====================================================================
-       ATURAN KHUSUS CETAK PDF RESMI PER FASE / JENJANG KELAS (@media print)
+       ATURAN CETAK PDF RESMI PER FASE / JENJANG KELAS (@media print)
        ===================================================================== */
     #printSheetArea { display: none; }
 
     @media print {
       @page {
         size: A4 landscape;
-        margin: 12mm 14mm 14mm 14mm;
+        margin: 11mm 13mm 13mm 13mm;
       }
       body {
         background: #ffffff !important;
         color: #000000 !important;
-        font-size: 10pt !important;
+        font-size: 9.5pt !important;
       }
       #appShell, .swal2-container, .no-print {
         display: none !important;
@@ -110,7 +101,7 @@
       .print-table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 10px;
+        margin-top: 8px;
         page-break-inside: auto;
       }
       .print-table thead {
@@ -122,10 +113,10 @@
       }
       .print-table th, .print-table td {
         border: 1px solid #1e293b;
-        padding: 6px 8px;
+        padding: 5px 7px;
         vertical-align: top;
         text-align: left;
-        font-size: 9pt;
+        font-size: 8.5pt;
       }
       .print-table th {
         background-color: #ecfdf5 !important;
@@ -136,85 +127,76 @@
       }
       .print-signature {
         page-break-inside: avoid;
-        margin-top: 22px;
+        margin-top: 20px;
       }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-madrasah-200 selection:text-madrasah-900">
 
-  <!-- =======================================================================
-       AREA DOKUMEN CETAK PDF RESMI (HANYA MUNCUL SAAT CETAK / SIMPAN PDF)
-       ======================================================================= -->
+  <!-- AREA DOKUMEN CETAK PDF RESMI (HANYA MUNCUL SAAT PRINT / SAVE AS PDF) -->
   <div id="printSheetArea"></div>
 
-  <!-- =======================================================================
-       MAIN APPLICATION SHELL
-       ======================================================================= -->
+  <!-- MAIN APPLICATION SHELL -->
   <div id="appShell" class="min-h-screen flex flex-col">
 
     <!-- NAVBAR RESPONSIF (HP / TABLET / PC) -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-emerald-100 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
-          <!-- Brand & Logo KKGMI Surabaya 10 -->
           <a href="#beranda" onclick="navigateToLanding(event)" class="flex items-center gap-3 group min-w-0">
-            <div id="navLogoWrapper" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-madrasah-600 to-emerald-800 p-1.5 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-madrasah-600 to-emerald-800 p-1 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition">
               <img id="navLogoImg" src="https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc" alt="Logo KKGMI Surabaya 10" class="w-full h-full object-contain rounded-xl bg-white p-0.5" onerror="handleLogoFallback(this)" />
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <span class="font-extrabold text-sm sm:text-lg text-slate-900 truncate">KKGMI Surabaya 10</span>
                 <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
-                  KMA 450/2024
+                  TP <span id="navTahunBadge" class="ml-1">2027/2028</span>
                 </span>
               </div>
-              <p id="navSubtitle" class="text-[11px] sm:text-xs text-madrasah-700 font-semibold truncate">
-                Portal CP & ATP Buku Ajar Madrasah Ibtidaiyah
-              </p>
+              <p class="text-[11px] sm:text-xs text-madrasah-700 font-semibold truncate">Portal CP, ATP & Distribusi Materi Buku Ajar MI</p>
             </div>
           </a>
 
           <!-- Desktop Menu -->
           <nav class="hidden lg:flex items-center gap-2">
-            <button onclick="navigateToLanding()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-madrasah-50 hover:text-madrasah-700 transition">
+            <button type="button" onclick="navigateToLanding()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-madrasah-50 hover:text-madrasah-700 transition">
               <i class="fa-solid fa-house mr-1.5 text-madrasah-600"></i>Beranda & Katalog
             </button>
-            <button onclick="openPrintPdfModal()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition">
+            <button type="button" onclick="openPrintPdfModal()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition">
               <i class="fa-solid fa-file-pdf mr-1.5 text-rose-600"></i>Cetak PDF Fase/Kelas
             </button>
-            <button onclick="openAjuanPjModal()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
+            <button type="button" onclick="openAjuanPjModal()" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
               <i class="fa-solid fa-user-plus mr-1.5 text-amber-600"></i>Ajuan PJ Mapel
             </button>
-
-            <!-- Tombol Dinamis Login / Dashboard / Logout -->
             <div id="desktopAuthButtons" class="flex items-center gap-2 ml-2 pl-2 border-l border-slate-200"></div>
           </nav>
 
           <!-- Mobile & Tablet Action Buttons -->
           <div class="flex items-center gap-2 lg:hidden">
-            <button onclick="openPrintPdfModal()" title="Cetak PDF per Fase/Kelas" class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center">
+            <button type="button" onclick="openPrintPdfModal()" title="Cetak PDF per Fase/Kelas" class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center">
               <i class="fa-solid fa-file-pdf text-rose-600"></i>
             </button>
-            <button id="mobileMenuBtn" onclick="toggleMobileDrawer()" aria-label="Buka Menu" class="w-10 h-10 rounded-xl bg-madrasah-600 text-white flex items-center justify-center shadow-sm">
+            <button type="button" id="mobileMenuBtn" onclick="toggleMobileDrawer()" aria-label="Buka Menu" class="w-10 h-10 rounded-xl bg-madrasah-600 text-white flex items-center justify-center shadow-sm">
               <i class="fa-solid fa-bars text-lg"></i>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Mobile / Tablet Slide-Down Drawer -->
+      <!-- Mobile / Tablet Drawer -->
       <div id="mobileDrawer" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-xl">
-        <button onclick="navigateToLanding(); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-madrasah-50 flex items-center gap-3">
+        <button type="button" onclick="navigateToLanding(); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-madrasah-50 flex items-center gap-3">
           <i class="fa-solid fa-house text-madrasah-600 w-5"></i> Beranda & Katalog CP-ATP
         </button>
-        <button onclick="openPrintPdfModal(); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-sky-800 bg-sky-50 flex items-center gap-3">
+        <button type="button" onclick="openPrintPdfModal(); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-sky-800 bg-sky-50 flex items-center gap-3">
           <i class="fa-solid fa-file-pdf text-rose-600 w-5"></i> Cetak File PDF per Fase / Kelas
         </button>
-        <button onclick="openAjuanPjModal(); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-amber-800 bg-amber-50 flex items-center gap-3">
+        <button type="button" onclick="openAjuanPjModal(); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-amber-800 bg-amber-50 flex items-center gap-3">
           <i class="fa-solid fa-user-plus text-amber-600 w-5"></i> Ajuan PJ / Koordinator Mapel
         </button>
-        <button onclick="openResetPasswordModal(); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-3">
+        <button type="button" onclick="openResetPasswordModal(); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-3">
           <i class="fa-solid fa-key text-slate-500 w-5"></i> Reset Password Akun
         </button>
         <div id="mobileAuthButtons" class="pt-2 border-t border-slate-100 space-y-2"></div>
@@ -225,14 +207,13 @@
          VIEW 1: LANDING PAGE & KATALOG PUBLIK (READ-ONLY + KOMENTAR WA)
          ===================================================================== -->
     <main id="landingView" class="flex-1">
-      <!-- Hero Banner Edukatif & Ceria -->
       <section id="beranda" class="hero-pattern text-white relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 relative z-10">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div class="lg:col-span-7 space-y-5">
               <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm font-semibold text-emerald-100">
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-                <span>Rujukan Resmi Penulisan Buku Ajar MI • TP <span id="heroTahunPelajaran">2026/2027</span></span>
+                <span>Rujukan Penulisan Buku Ajar MI • TP <span id="heroTahunPelajaran">2027/2028</span> (Ganjil & Genap)</span>
               </div>
 
               <h1 id="heroTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
@@ -240,29 +221,27 @@
               </h1>
 
               <p id="heroSubtitle" class="text-sm sm:text-base lg:text-lg text-emerald-50/90 leading-relaxed max-w-2xl">
-                Wadah kolaborasi penyusunan Capaian Pembelajaran (CP) dan Alur Tujuan Pembelajaran (ATP) untuk 12 Mata Pelajaran Kelas 1–6 Madrasah Ibtidaiyah. Terbuka ditelaah seluruh madrasah dengan masukan langsung ke WhatsApp penulis.
+                Wadah kolaborasi penyusunan Capaian Pembelajaran (CP), Alur Tujuan Pembelajaran (ATP), dan Distribusi Materi Semester Ganjil–Genap untuk 12 Mata Pelajaran Kelas 1–6 Madrasah Ibtidaiyah.
               </p>
 
-              <!-- CTA Buttons -->
               <div class="flex flex-wrap items-center gap-3 pt-2">
                 <a href="#katalogCpAtp" class="px-5 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
                   <i class="fa-solid fa-book-open"></i> Jelajahi CP & ATP
                 </a>
-                <button onclick="openPrintPdfModal()" class="px-5 py-3.5 rounded-2xl bg-white text-madrasah-900 hover:bg-emerald-50 font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                <button type="button" onclick="openPrintPdfModal()" class="px-5 py-3.5 rounded-2xl bg-white text-madrasah-900 hover:bg-emerald-50 font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
                   <i class="fa-solid fa-print text-rose-600"></i> Cetak PDF Fase / Kelas
                 </button>
-                <button onclick="navigateToLogin()" class="px-5 py-3.5 rounded-2xl bg-emerald-700/80 hover:bg-emerald-700 border border-emerald-400/40 text-white font-bold text-sm sm:text-base transition flex items-center gap-2">
+                <button type="button" onclick="navigateToLogin()" class="px-5 py-3.5 rounded-2xl bg-emerald-700/80 hover:bg-emerald-700 border border-emerald-400/40 text-white font-bold text-sm sm:text-base transition flex items-center gap-2">
                   <i class="fa-solid fa-right-to-bracket"></i> Login Penulis / PJ
                 </button>
               </div>
             </div>
 
-            <!-- Kartu Ringkasan Statistik & Fase -->
             <div class="lg:col-span-5">
               <div class="glass-card rounded-3xl p-5 sm:p-6 text-slate-800 shadow-2xl border border-white/60 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div class="flex items-center gap-3">
-                    <img id="heroCardLogo" src="https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc" alt="Logo KKGMI" class="w-10 h-10 rounded-xl object-contain bg-emerald-50 p-1 border border-emerald-200" onerror="handleLogoFallback(this)" />
+                    <img id="heroCardLogo" src="https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc" alt="Logo KKGMI" class="w-11 h-11 rounded-xl object-contain bg-emerald-50 p-1 border border-emerald-200" onerror="handleLogoFallback(this)" />
                     <div>
                       <h2 class="font-extrabold text-sm sm:text-base text-slate-900">Peta Kurikulum Buku Ajar</h2>
                       <p class="text-xs text-slate-500">12 Mata Pelajaran • Fase A, B & C</p>
@@ -273,19 +252,18 @@
                   </span>
                 </div>
 
-                <!-- Grid 3 Fase -->
                 <div class="grid grid-cols-3 gap-2.5 text-center">
-                  <button onclick="quickFilterFase('Fase A')" class="p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+                  <button type="button" onclick="quickFilterFase('Fase A')" class="p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
                     <div class="text-xs font-bold text-madrasah-700">FASE A</div>
                     <div class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5" id="statFaseA">0</div>
                     <div class="text-[11px] text-slate-500">Kelas 1 – 2</div>
                   </button>
-                  <button onclick="quickFilterFase('Fase B')" class="p-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 transition">
+                  <button type="button" onclick="quickFilterFase('Fase B')" class="p-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 transition">
                     <div class="text-xs font-bold text-sky-700">FASE B</div>
                     <div class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5" id="statFaseB">0</div>
                     <div class="text-[11px] text-slate-500">Kelas 3 – 4</div>
                   </button>
-                  <button onclick="quickFilterFase('Fase C')" class="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
+                  <button type="button" onclick="quickFilterFase('Fase C')" class="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
                     <div class="text-xs font-bold text-amber-700">FASE C</div>
                     <div class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5" id="statFaseC">0</div>
                     <div class="text-[11px] text-slate-500">Kelas 5 – 6</div>
@@ -295,7 +273,7 @@
                 <div class="bg-slate-50 rounded-2xl p-3.5 text-xs text-slate-600 flex items-start gap-2.5 border border-slate-200/70">
                   <i class="fa-brands fa-whatsapp text-emerald-600 text-lg mt-0.5 shrink-0"></i>
                   <p>
-                    <strong>Kolaborasi Terbuka:</strong> Seluruh guru madrasah dapat membaca dan mencetak PDF tanpa login, serta mengirim masukan konstruktif langsung ke WhatsApp penulis mapel terkait.
+                    <strong>Kolaborasi Terbuka:</strong> Seluruh guru madrasah dapat membaca, menyaring Semester Ganjil/Genap, mencetak PDF, dan mengirim masukan langsung ke WhatsApp penulis mapel terkait.
                   </p>
                 </div>
               </div>
@@ -306,7 +284,6 @@
 
       <!-- Section Katalog CP & ATP Publik -->
       <section id="katalogCpAtp" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <!-- Toolbar Filter Responsif -->
         <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:p-6 mb-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -314,28 +291,28 @@
                 <span class="w-8 h-8 rounded-xl bg-madrasah-100 text-madrasah-700 flex items-center justify-center text-sm">
                   <i class="fa-solid fa-layer-group"></i>
                 </span>
-                Katalog CP & ATP Rujukan Buku Ajar
+                Katalog CP, ATP & Distribusi Materi Buku Ajar
               </h2>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                Menampilkan <strong id="filteredCountText" class="text-madrasah-700">0</strong> dokumen CP & ATP. Mode publik bersifat baca & cetak PDF (tidak dapat mengubah isi).
+                Menampilkan <strong id="filteredCountText" class="text-madrasah-700">0</strong> dokumen rujukan buku ajar. Publik bersifat baca & cetak PDF tanpa izin ubah.
               </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="openPrintPdfModal()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+              <button type="button" onclick="openPrintPdfModal()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
                 <i class="fa-solid fa-file-pdf"></i> Cetak PDF per Fase / Kelas
               </button>
-              <button onclick="loadPublicData(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <button type="button" onclick="loadPublicData(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
                 <i class="fa-solid fa-rotate"></i> Segarkan
               </button>
             </div>
           </div>
 
-          <!-- Grid Kontrol Filter (HP: 1 kolom, Tablet: 2 kolom, PC: 4 kolom) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
+          <!-- Grid 5 Filter Responsif -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-slate-100">
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Filter Fase Kurikulum</label>
-              <select id="filterFase" onchange="onFilterFaseChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none">
+              <label class="block text-xs font-bold text-slate-600 mb-1">Filter Fase</label>
+              <select id="filterFase" onchange="onFilterFaseChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none">
                 <option value="ALL">Semua Fase (A, B, C)</option>
                 <option value="Fase A">Fase A (Kelas 1 & 2)</option>
                 <option value="Fase B">Fase B (Kelas 3 & 4)</option>
@@ -345,7 +322,7 @@
 
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Filter Jenjang Kelas</label>
-              <select id="filterKelas" onchange="renderPublicCatalog()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none">
+              <select id="filterKelas" onchange="renderPublicCatalog()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none">
                 <option value="ALL">Semua Kelas (1 – 6)</option>
                 <option value="1">Kelas 1 (Fase A)</option>
                 <option value="2">Kelas 2 (Fase A)</option>
@@ -357,22 +334,30 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Filter Mata Pelajaran (12 Mapel)</label>
-              <select id="filterMapel" onchange="renderPublicCatalog()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none">
-                <option value="ALL">Semua Mata Pelajaran</option>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Filter Semester</label>
+              <select id="filterSemester" onchange="renderPublicCatalog()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none">
+                <option value="ALL">Semua Semester</option>
+                <option value="Ganjil">Semester Ganjil</option>
+                <option value="Genap">Semester Genap</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Cari Elemen / Bab / Penulis</label>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Filter Mata Pelajaran</label>
+              <select id="filterMapel" onchange="renderPublicCatalog()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none">
+                <option value="ALL">Semua Mapel (12 Mapel)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Cari Materi / Elemen / Bab</label>
               <div class="relative">
-                <input id="filterSearch" type="text" oninput="renderPublicCatalog()" placeholder="Ketik kata kunci..." class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3.5 py-2.5 text-sm text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none" />
-                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-3.5"></i>
+                <input id="filterSearch" type="text" oninput="renderPublicCatalog()" placeholder="Ketik kata kunci..." class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2.5 text-sm text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none" />
+                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-3.5"></i>
               </div>
             </div>
           </div>
 
-          <!-- Quick Pills Mapel (Scrollable Horizontal di HP/Tablet) -->
           <div id="mapelPillsContainer" class="flex items-center gap-2 overflow-x-auto pb-1 pt-1"></div>
         </div>
 
@@ -400,9 +385,9 @@
           </div>
           <h3 class="text-lg font-extrabold text-slate-800">Belum Ada Data CP & ATP pada Filter Ini</h3>
           <p class="text-sm text-slate-500 max-w-md mx-auto">
-            Coba ubah pilihan Fase, Kelas, atau Mata Pelajaran di atas untuk melihat bank data CP dan ATP lainnya.
+            Coba ubah pilihan Fase, Kelas, Semester, atau Mata Pelajaran di atas untuk melihat bank data CP dan ATP lainnya.
           </p>
-          <button onclick="resetPublicFilters()" class="px-4 py-2 rounded-xl bg-madrasah-600 text-white text-sm font-bold">
+          <button type="button" onclick="resetPublicFilters()" class="px-4 py-2 rounded-xl bg-madrasah-600 text-white text-sm font-bold">
             Reset Semua Filter
           </button>
         </div>
@@ -414,7 +399,7 @@
               <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Tim Penulis & Koordinator Mapel KKGMI Surabaya 10</h3>
               <p class="text-xs sm:text-sm text-slate-500">Hubungi koordinator mapel terkait jika ingin berdiskusi mengenai penyelarasan buku ajar madrasah.</p>
             </div>
-            <button onclick="openAjuanPjModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold transition self-start">
+            <button type="button" onclick="openAjuanPjModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold transition self-start">
               <i class="fa-solid fa-hand-sparkles mr-1.5"></i>Daftar Jadi PJ / Penulis Mapel
             </button>
           </div>
@@ -425,18 +410,16 @@
 
     <!-- =====================================================================
          VIEW 2: HALAMAN LOGIN INOVATIF & CERIA DI DUNIA PENDIDIKAN
-         (PERTAHANKAN SAAT RELOAD, KEMBALI KE LANDING PAGE SAAT LOGOUT)
          ===================================================================== -->
     <section id="loginView" class="hidden flex-1 bg-gradient-to-br from-emerald-50 via-amber-50/60 to-sky-50 py-8 sm:py-14 px-4">
       <div class="max-w-5xl mx-auto">
         <div class="bg-white rounded-[2rem] shadow-2xl border border-emerald-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 
-          <!-- Panel Kiri: Ilustrasi & Semangat Edukatif Ceria -->
           <div class="lg:col-span-5 hero-pattern text-white p-7 sm:p-10 flex flex-col justify-between relative">
             <div class="space-y-5">
               <div class="flex items-center gap-3">
                 <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-lg">
-                  <img src="https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc" alt="Logo KKGMI Surabaya 10" class="w-full h-full object-contain" onerror="handleLogoFallback(this)" />
+                  <img id="loginLogoImg" src="https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc" alt="Logo KKGMI Surabaya 10" class="w-full h-full object-contain" onerror="handleLogoFallback(this)" />
                 </div>
                 <div>
                   <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Ruang Karya Guru MI</span>
@@ -452,11 +435,10 @@
                   Merangkai Ilmu, Menerbitkan Manfaat untuk Generasi Madrasah!
                 </h3>
                 <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed">
-                  Masuk menggunakan akun <strong>PJ / Koordinator Mapel</strong> atau <strong>Admin</strong> untuk menyusun Capaian Pembelajaran, Alur Tujuan Pembelajaran, dan peta bab buku ajar.
+                  Masuk menggunakan akun <strong>PJ / Koordinator Mapel</strong> atau <strong>Admin</strong> untuk menyusun Capaian Pembelajaran, Alur Tujuan Pembelajaran, dan distribusi materi buku ajar Semester Ganjil–Genap.
                 </p>
               </div>
 
-              <!-- Kartu Fitur Keamanan -->
               <div class="space-y-2.5 pt-2 text-xs">
                 <div class="flex items-center gap-2.5 bg-white/10 rounded-xl p-2.5 border border-white/15">
                   <i class="fa-solid fa-shield-halved text-amber-300 text-base"></i>
@@ -471,13 +453,12 @@
 
             <div class="pt-6 mt-6 border-t border-white/15 flex items-center justify-between text-xs text-emerald-100">
               <span>Kurikulum KMA 450/2024</span>
-              <button onclick="navigateToLanding()" class="font-bold text-amber-300 hover:underline">
+              <button type="button" onclick="navigateToLanding()" class="font-bold text-amber-300 hover:underline">
                 <i class="fa-solid fa-arrow-left mr-1"></i> Ke Landing Page
               </button>
             </div>
           </div>
 
-          <!-- Panel Kanan: Form Login Inovatif & Ceria -->
           <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
             <div class="max-w-md mx-auto w-full space-y-6">
               <div>
@@ -494,24 +475,18 @@
                 <div>
                   <label for="loginUsername" class="block text-xs font-bold text-slate-700 mb-1.5">Username Akun</label>
                   <div class="relative">
-                    <span class="absolute left-3.5 top-3.5 text-madrasah-600">
-                      <i class="fa-solid fa-user-astronaut"></i>
-                    </span>
-                    <input id="loginUsername" type="text" required autocomplete="username" placeholder="Contoh: pj_mtk_12 atau admin" class="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 pl-10 pr-4 py-3 text-sm font-semibold text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none transition" />
+                    <span class="absolute left-3.5 top-3.5 text-madrasah-600"><i class="fa-solid fa-user-astronaut"></i></span>
+                    <input id="loginUsername" type="text" required autocomplete="username" placeholder="Contoh: pj_mtk_16 atau admin" class="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 pl-10 pr-4 py-3 text-sm font-semibold text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none transition" />
                   </div>
                 </div>
 
                 <div>
                   <div class="flex items-center justify-between mb-1.5">
                     <label for="loginPassword" class="block text-xs font-bold text-slate-700">Kata Sandi (Password)</label>
-                    <button type="button" onclick="openResetPasswordModal()" class="text-xs font-bold text-sky-600 hover:text-sky-700 hover:underline">
-                      Lupa / Reset Password?
-                    </button>
+                    <button type="button" onclick="openResetPasswordModal()" class="text-xs font-bold text-sky-600 hover:text-sky-700 hover:underline">Lupa / Reset Password?</button>
                   </div>
                   <div class="relative">
-                    <span class="absolute left-3.5 top-3.5 text-madrasah-600">
-                      <i class="fa-solid fa-lock"></i>
-                    </span>
+                    <span class="absolute left-3.5 top-3.5 text-madrasah-600"><i class="fa-solid fa-lock"></i></span>
                     <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi..." class="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 pl-10 pr-12 py-3 text-sm font-semibold text-slate-800 focus:border-madrasah-600 focus:bg-white focus:outline-none transition" />
                     <button type="button" onclick="togglePasswordField('loginPassword', 'loginEyeIcon')" class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-700 p-1">
                       <i id="loginEyeIcon" class="fa-solid fa-eye"></i>
@@ -524,7 +499,6 @@
                 </button>
               </form>
 
-              <!-- Bantuan Cepat di Halaman Login -->
               <div class="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button type="button" onclick="openAjuanPjModal()" class="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-left transition">
                   <div class="text-xs font-extrabold text-amber-900"><i class="fa-solid fa-user-plus mr-1 text-amber-600"></i> Belum Punya Akun PJ?</div>
@@ -546,17 +520,15 @@
          VIEW 3: DASHBOARD KERJA PJ / KOORDINATOR & ADMIN
          ===================================================================== -->
     <section id="dashboardView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      <!-- Banner Identitas & Pembatasan Hak Akses -->
       <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="flex items-start sm:items-center gap-4">
-          <img id="dashUserAvatar" src="" alt="Foto Profil" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-madrasah-500 shadow-sm shrink-0" />
+          <img id="dashUserAvatar" src="" alt="Foto Profil" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-madrasah-500 shadow-sm shrink-0 bg-emerald-50" />
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <h1 id="dashUserName" class="text-lg sm:text-xl font-extrabold text-slate-900">Nama Pengguna</h1>
               <span id="dashUserRoleBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-madrasah-800">PJ Mapel</span>
             </div>
             <p id="dashUserMadrasah" class="text-xs sm:text-sm text-slate-500 font-medium">Asal Madrasah</p>
-            <!-- Pembatasan Hak Akses yang Jelas -->
             <div id="dashAccessScopeBox" class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold mt-1">
               <i class="fa-solid fa-lock text-amber-600"></i>
               <span>Wewenang Input/Edit:</span>
@@ -566,48 +538,47 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openCpAtpFormModal()" class="px-4 py-2.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-2">
+          <button type="button" onclick="openCpAtpFormModal()" class="px-4 py-2.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-2">
             <i class="fa-solid fa-plus"></i> Input CP & ATP Baru
           </button>
-          <button onclick="openPrintPdfModal()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+          <button type="button" onclick="openPrintPdfModal()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
             <i class="fa-solid fa-file-pdf"></i> Cetak PDF Fase/Kelas
           </button>
-          <button onclick="handleLogout()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 text-xs sm:text-sm font-bold border border-slate-200 transition flex items-center gap-2">
+          <button type="button" onclick="handleLogout()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 text-xs sm:text-sm font-bold border border-slate-200 transition flex items-center gap-2">
             <i class="fa-solid fa-right-from-bracket"></i> Logout
           </button>
         </div>
       </div>
 
-      <!-- Tab Navigasi Dashboard (Scrollable di HP) -->
+      <!-- Tab Navigasi Dashboard -->
       <div class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button onclick="switchDashTab('cpatp')" id="tabBtn-cpatp" class="dash-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-madrasah-600 text-white shadow-sm shrink-0">
+        <button type="button" onclick="switchDashTab('cpatp')" id="tabBtn-cpatp" class="dash-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-madrasah-600 text-white shadow-sm shrink-0">
           <i class="fa-solid fa-book-quran mr-1.5"></i>Kelola CP & ATP
         </button>
-        <button onclick="switchDashTab('profil')" id="tabBtn-profil" class="dash-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0">
-          <i class="fa-solid fa-id-card mr-1.5 text-sky-600"></i>Pengaturan Profil
+        <button type="button" onclick="switchDashTab('profil')" id="tabBtn-profil" class="dash-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0">
+          <i class="fa-solid fa-id-card mr-1.5 text-sky-600"></i>Pengaturan Profil & Foto
         </button>
-        <!-- Tab Khusus Admin -->
-        <button onclick="switchDashTab('admin-users')" id="tabBtn-admin-users" class="admin-only-tab hidden dash-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0">
+        <button type="button" onclick="switchDashTab('admin-users')" id="tabBtn-admin-users" class="admin-only-tab hidden dash-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0">
           <i class="fa-solid fa-users-gear mr-1.5 text-amber-600"></i>Akun & Pembatasan PJ
         </button>
-        <button onclick="switchDashTab('admin-ajuan')" id="tabBtn-admin-ajuan" class="admin-only-tab hidden dash-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0">
+        <button type="button" onclick="switchDashTab('admin-ajuan')" id="tabBtn-admin-ajuan" class="admin-only-tab hidden dash-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0">
           <i class="fa-solid fa-user-check mr-1.5 text-emerald-600"></i>Ajuan PJ & Reset Sandi
           <span id="adminBadgeCount" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-rose-600 text-white hidden">0</span>
         </button>
-        <button onclick="switchDashTab('admin-settings')" id="tabBtn-admin-settings" class="admin-only-tab hidden dash-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0">
+        <button type="button" onclick="switchDashTab('admin-settings')" id="tabBtn-admin-settings" class="admin-only-tab hidden dash-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0">
           <i class="fa-solid fa-sliders mr-1.5 text-purple-600"></i>Pengaturan Portal
         </button>
       </div>
 
-      <!-- TAB 1: KELOLA CP & ATP (PJ & ADMIN) -->
+      <!-- TAB 1: KELOLA CP & ATP -->
       <div id="dashTab-cpatp" class="dash-tab-panel space-y-4">
         <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <select id="dashFilterScope" onchange="renderDashboardCpAtp()" class="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold">
-              <option value="MINE">Hanya Mapel & Kelas Wewenang Saya</option>
-              <option value="ALL">Semua Mapel & Kelas (Lihat Semua)</option>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <select id="dashFilterScope" onchange="renderDashboardCpAtp()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold">
+              <option value="MINE">Hanya Wewenang Saya</option>
+              <option value="ALL">Semua Mapel & Kelas</option>
             </select>
-            <select id="dashFilterKelas" onchange="renderDashboardCpAtp()" class="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold">
+            <select id="dashFilterKelas" onchange="renderDashboardCpAtp()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold">
               <option value="ALL">Semua Kelas (1–6)</option>
               <option value="1">Kelas 1 (Fase A)</option>
               <option value="2">Kelas 2 (Fase A)</option>
@@ -616,25 +587,48 @@
               <option value="5">Kelas 5 (Fase C)</option>
               <option value="6">Kelas 6 (Fase C)</option>
             </select>
-            <select id="dashFilterMapel" onchange="renderDashboardCpAtp()" class="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold">
+            <select id="dashFilterSemester" onchange="renderDashboardCpAtp()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold">
+              <option value="ALL">Semua Semester</option>
+              <option value="Ganjil">Semester Ganjil</option>
+              <option value="Genap">Semester Genap</option>
+            </select>
+            <select id="dashFilterMapel" onchange="renderDashboardCpAtp()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold">
               <option value="ALL">Semua Mata Pelajaran</option>
             </select>
-            <input id="dashFilterSearch" type="text" oninput="renderDashboardCpAtp()" placeholder="Cari elemen / bab..." class="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm" />
+            <input id="dashFilterSearch" type="text" oninput="renderDashboardCpAtp()" placeholder="Cari materi / elemen / bab..." class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
           </div>
-
           <div id="dashCpAtpList" class="space-y-4"></div>
         </div>
       </div>
 
-      <!-- TAB 2: PENGATURAN PROFIL (PJ & ADMIN) -->
+      <!-- TAB 2: PENGATURAN PROFIL & UPLOAD FOTO TERKOMPRES -->
       <div id="dashTab-profil" class="dash-tab-panel hidden">
         <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-sm max-w-3xl">
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">Pengaturan Profil & Akun</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">Pengaturan Profil & Upload Foto Terkompres</h2>
           <p class="text-xs sm:text-sm text-slate-500 mb-6">
-            Perubahan nama, madrasah, dan nomor WhatsApp akan otomatis disinkronkan ke seluruh CP & ATP yang Anda tulis.
+            Foto yang Anda pilih otomatis dikompres di browser (±15–35 KB) sebelum disimpan ke Google Drive agar cepat dimuat di HP maupun laptop.
           </p>
 
-          <form onsubmit="handleProfileSave(event)" class="space-y-4">
+          <form onsubmit="handleProfileSave(event)" class="space-y-5">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row items-center gap-4">
+              <img id="profPreviewImg" src="" alt="Preview Foto" class="w-20 h-20 rounded-2xl object-cover border-2 border-madrasah-600 bg-white shadow-sm shrink-0" />
+              <div class="flex-1 space-y-2 text-center sm:text-left">
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900">Foto Profil Penulis / Koordinator</div>
+                <p id="profCompressInfo" class="text-xs text-slate-600">
+                  Pilih file foto (JPG, PNG, WebP). Sistem otomatis mengecilkan resolusi dan ukuran file.
+                </p>
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <label class="px-4 py-2 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white text-xs font-extrabold cursor-pointer shadow-sm transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-camera"></i> Pilih & Kompres Foto
+                    <input id="profFotoFileInput" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleProfilePhotoSelected(event)" class="hidden" />
+                  </label>
+                  <button type="button" id="profQuickUploadBtn" onclick="uploadProfilePhotoNow()" class="hidden px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+                    <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Unggah Foto Sekarang
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">Username (Tetap)</label>
@@ -668,14 +662,9 @@
               </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">URL Foto Profil (Opsional)</label>
-              <input id="profFoto" type="url" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-madrasah-600 focus:outline-none" />
-            </div>
-
             <div class="pt-2">
-              <button type="submit" class="px-6 py-3 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white font-extrabold text-sm shadow-sm transition">
-                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Perubahan Profil
+              <button type="submit" id="saveProfileBtn" class="px-6 py-3 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white font-extrabold text-sm shadow-sm transition">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Perubahan Profil & Foto
               </button>
             </div>
           </form>
@@ -690,7 +679,7 @@
               <h2 class="text-lg font-extrabold text-slate-900">Manajemen Akun PJ / Koordinator & Pembatasan Hak Akses</h2>
               <p class="text-xs text-slate-500">Tetapkan secara spesifik Mata Pelajaran dan Kelas yang boleh diisi oleh setiap PJ.</p>
             </div>
-            <button onclick="openAdminUserModal()" class="px-4 py-2.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white text-xs sm:text-sm font-bold self-start">
+            <button type="button" onclick="openAdminUserModal()" class="px-4 py-2.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white text-xs sm:text-sm font-bold self-start">
               <i class="fa-solid fa-user-plus mr-1.5"></i> Tambah Akun PJ Baru
             </button>
           </div>
@@ -726,7 +715,7 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">URL Logo KKGMI Surabaya 10</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1">URL Logo Resmi KKGMI Surabaya 10</label>
                 <input id="setLogoUrl" type="url" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
               </div>
               <div>
@@ -763,18 +752,18 @@
     <footer class="bg-slate-900 text-slate-300 mt-12 border-t border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
         <div class="flex items-center gap-3">
-          <img src="https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc" alt="Logo" class="w-8 h-8 rounded-lg bg-white p-0.5" onerror="handleLogoFallback(this)" />
+          <img id="footerLogoImg" src="https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc" alt="Logo" class="w-9 h-9 rounded-xl bg-white p-0.5 object-contain" onerror="handleLogoFallback(this)" />
           <div>
             <div class="font-bold text-white">KKGMI Surabaya 10 — Tim Penyusun Buku Ajar MI</div>
-            <div class="text-slate-400 text-xs">Rujukan CP & ATP Kurikulum Merdeka Madrasah (Kelas 1–6)</div>
+            <div class="text-slate-400 text-xs">Rujukan CP, ATP & Distribusi Materi Kurikulum Merdeka Madrasah (Kelas 1–6)</div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-4 text-xs text-slate-400">
           <a href="https://kkgmisurabaya10.com" target="_blank" rel="noopener" class="hover:text-emerald-400 transition">Portal Utama KKGMI 10</a>
           <span>•</span>
-          <button onclick="openPrintPdfModal()" class="hover:text-amber-400 transition">Cetak PDF Fase/Kelas</button>
+          <button type="button" onclick="openPrintPdfModal()" class="hover:text-amber-400 transition">Cetak PDF Fase/Kelas</button>
           <span>•</span>
-          <span>© 2026 KKGMI Surabaya 10</span>
+          <span>© 2026–2027 KKGMI Surabaya 10</span>
         </div>
       </div>
     </footer>
@@ -792,16 +781,15 @@
           </div>
           <div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Cetak / Unduh File PDF CP & ATP</h3>
-            <p class="text-xs text-slate-500">Dokumen resmi ber-KOP KKGMI Surabaya 10 siap jilid buku ajar</p>
+            <p class="text-xs text-slate-500">Dokumen resmi ber-KOP KKGMI Surabaya 10 siap rujukan buku ajar</p>
           </div>
         </div>
-        <button onclick="closeModal('printPdfModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <button type="button" onclick="closeModal('printPdfModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <div class="space-y-4">
-        <!-- Pilih Mode Pengelompokan -->
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Pilih Dasar Pengelompokan Dokumen</label>
           <div class="grid grid-cols-2 gap-2.5">
@@ -814,7 +802,6 @@
           </div>
         </div>
 
-        <!-- Dropdown Pilihan Fase -->
         <div id="pdfFaseSelectBox">
           <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Fase Kurikulum</label>
           <select id="pdfSelectFase" onchange="updatePdfPreviewCount()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold">
@@ -825,7 +812,6 @@
           </select>
         </div>
 
-        <!-- Dropdown Pilihan Kelas -->
         <div id="pdfKelasSelectBox" class="hidden">
           <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Jenjang Kelas</label>
           <select id="pdfSelectKelas" onchange="updatePdfPreviewCount()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold">
@@ -838,24 +824,30 @@
           </select>
         </div>
 
-        <!-- Filter Mapel & Status Validasi -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">2. Mata Pelajaran</label>
-            <select id="pdfSelectMapel" onchange="updatePdfPreviewCount()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold">
-              <option value="ALL">Semua Mata Pelajaran (12 Mapel)</option>
+            <label class="block text-xs font-bold text-slate-700 mb-1">2. Semester</label>
+            <select id="pdfSelectSemester" onchange="updatePdfPreviewCount()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold">
+              <option value="ALL">Ganjil & Genap</option>
+              <option value="Ganjil">Semester Ganjil</option>
+              <option value="Genap">Semester Genap</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">3. Status Validasi</label>
-            <select id="pdfSelectStatus" onchange="updatePdfPreviewCount()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold">
-              <option value="ALL">Semua Data (Tervalidasi & Draft)</option>
-              <option value="Tervalidasi">Hanya Yang Sudah Tervalidasi</option>
+            <label class="block text-xs font-bold text-slate-700 mb-1">3. Mata Pelajaran</label>
+            <select id="pdfSelectMapel" onchange="updatePdfPreviewCount()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold">
+              <option value="ALL">Semua Mapel</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">4. Status</label>
+            <select id="pdfSelectStatus" onchange="updatePdfPreviewCount()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold">
+              <option value="ALL">Semua Status</option>
+              <option value="Tervalidasi">Tervalidasi Saja</option>
             </select>
           </div>
         </div>
 
-        <!-- Info Ringkasan Hasil -->
         <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs">
           <span class="font-semibold text-madrasah-900">Jumlah dokumen CP & ATP yang akan dicetak:</span>
           <span class="px-3 py-1 rounded-full bg-madrasah-600 text-white font-extrabold"><span id="pdfMatchCount">0</span> Item</span>
@@ -863,7 +855,7 @@
 
         <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
           <i class="fa-solid fa-circle-info mr-1 text-amber-600"></i>
-          <strong>Tips Simpan PDF:</strong> Setelah menekan tombol <em>Cetak / Simpan PDF</em>, pilih tujuan printer <strong>"Simpan sebagai PDF / Save as PDF"</strong> pada browser HP maupun PC/Laptop Anda.
+          <strong>Tips Simpan PDF:</strong> Setelah menekan tombol <em>Cetak / Simpan File PDF</em>, pilih tujuan printer <strong>"Simpan sebagai PDF / Save as PDF"</strong> pada browser HP maupun PC/Laptop Anda.
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -879,16 +871,16 @@
   </div>
 
   <!-- =======================================================================
-       MODAL 2: FORM TAMBAH / EDIT CP & ATP (KHUSUS PJ & ADMIN)
+       MODAL 2: FORM TAMBAH / EDIT CP, ATP & DISTRIBUSI MATERI (PJ & ADMIN)
        ======================================================================= -->
   <div id="cpAtpFormModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto space-y-5">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <h3 id="cpAtpModalTitle" class="text-lg font-extrabold text-slate-900">Input Capaian Pembelajaran & ATP</h3>
-          <p class="text-xs text-slate-500">Pastikan alur tujuan pembelajaran berurutan untuk memudahkan penulisan bab buku ajar.</p>
+          <h3 id="cpAtpModalTitle" class="text-lg font-extrabold text-slate-900">Input CP, ATP & Distribusi Materi</h3>
+          <p class="text-xs text-slate-500">Sesuai rujukan Distribusi Materi 2027/2028 KKGMI Surabaya 10.</p>
         </div>
-        <button onclick="closeModal('cpAtpFormModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <button type="button" onclick="closeModal('cpAtpFormModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -896,35 +888,51 @@
       <form id="cpAtpForm" onsubmit="handleSaveCpAtpSubmit(event)" class="space-y-4">
         <input type="hidden" id="formCpId" />
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran *</label>
-            <select id="formCpMapel" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none"></select>
+            <select id="formCpMapel" required onchange="renderElemenSuggestions()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none"></select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Jenjang Kelas *</label>
-            <select id="formCpKelas" required onchange="updateFormAutoFase()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none"></select>
+            <select id="formCpKelas" required onchange="updateFormAutoFase()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none"></select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Fase Kurikulum (Otomatis)</label>
-            <input id="formCpFase" type="text" readonly class="w-full rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm font-extrabold text-madrasah-800" value="Fase A" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Semester *</label>
+            <select id="formCpSemester" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none">
+              <option value="Ganjil">Semester Ganjil</option>
+              <option value="Genap">Semester Genap</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Fase (Otomatis)</label>
+            <input id="formCpFase" type="text" readonly class="w-full rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm font-extrabold text-madrasah-800" value="Fase A" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Elemen Pembelajaran *</label>
-            <input id="formCpElemen" type="text" required placeholder="Contoh: Bilangan / Membaca & Memirsa / Fikih Ibadah" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none" />
+        <div class="space-y-1.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Elemen Pembelajaran *</label>
+              <input id="formCpElemen" type="text" required placeholder="Ketik atau klik saran elemen di bawah..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Alokasi Waktu (JP) *</label>
+              <input id="formCpJp" type="text" required placeholder="Contoh: 16 JP" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none" />
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Alokasi Waktu (JP) *</label>
-            <input id="formCpJp" type="text" required placeholder="Contoh: 18 JP" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none" />
-          </div>
+          <div id="elemenSuggestionsBox" class="flex flex-wrap items-center gap-1.5 pt-0.5"></div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Rencana Judul Bab Buku Ajar *</label>
-          <input id="formCpBab" type="text" required placeholder="Contoh: Bab 1: Mengenal & Mengurutkan Bilangan Cacah 1–50" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Materi Pokok (Distribusi Materi) *</label>
+            <input id="formCpMateriPokok" type="text" required placeholder="Contoh: Bilangan Cacah Sampai 1.000.000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Rencana Judul Bab Buku Ajar *</label>
+            <input id="formCpBab" type="text" required placeholder="Contoh: Bab 1: Mengenal Bilangan Cacah" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-madrasah-600 focus:outline-none" />
+          </div>
         </div>
 
         <div>
@@ -937,7 +945,7 @@
             <label class="block text-xs font-bold text-slate-700">Alur Tujuan Pembelajaran (ATP) — Satu Butir Per Baris *</label>
             <span class="text-[11px] text-madrasah-700 font-semibold">Tekan Enter untuk butir berikutnya</span>
           </div>
-          <textarea id="formAtpText" rows="4" required placeholder="1.1 Membilang secara urut bilangan cacah 1 sampai 20&#10;1.2 Membaca dan menuliskan lambang bilangan cacah sampai 50&#10;1.3 Membandingkan dua bilangan menggunakan benda konkret" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm arabic-support focus:border-madrasah-600 focus:outline-none"></textarea>
+          <textarea id="formAtpText" rows="4" required placeholder="1.1 Membaca dan menuliskan lambang bilangan cacah&#10;1.2 Menentukan nilai tempat bilangan&#10;1.3 Mengurutkan bilangan dari yang terkecil" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm arabic-support focus:border-madrasah-600 focus:outline-none"></textarea>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -975,9 +983,7 @@
           <h3 class="text-lg font-extrabold text-slate-900">Ajuan Akun PJ / Koordinator Mapel</h3>
           <p class="text-xs text-slate-500">Daftarkan diri Anda sebagai penyusun CP & ATP buku ajar KKGMI Surabaya 10.</p>
         </div>
-        <button onclick="closeModal('ajuanPjModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button type="button" onclick="closeModal('ajuanPjModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <form onsubmit="handleAjuanPjSubmit(event)" class="space-y-3.5">
@@ -1042,15 +1048,13 @@
           <h3 class="text-lg font-extrabold text-slate-900">Reset Kata Sandi Akun</h3>
           <p class="text-xs text-slate-500">Masukkan username dan nomor WhatsApp yang terdaftar pada profil Anda.</p>
         </div>
-        <button onclick="closeModal('resetPasswordModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button type="button" onclick="closeModal('resetPasswordModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <form onsubmit="handleResetPasswordSubmit(event)" class="space-y-3.5">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Username Akun *</label>
-          <input id="rstUsername" type="text" required placeholder="Contoh: pj_mtk_12" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+          <input id="rstUsername" type="text" required placeholder="Contoh: pj_mtk_16" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Terdaftar *</label>
@@ -1081,9 +1085,7 @@
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 id="adminUserModalTitle" class="text-lg font-extrabold text-slate-900">Kelola Akun PJ & Pembatasan Mapel/Kelas</h3>
-        <button onclick="closeModal('adminUserModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button type="button" onclick="closeModal('adminUserModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <form onsubmit="handleAdminSaveUserSubmit(event)" class="space-y-3.5">
@@ -1143,1507 +1145,3 @@
       </form>
     </div>
   </div>
-
-  <!-- =======================================================================
-       SCRIPT APLIKASI UTAMA (SPA ENGINE + RBAC + PRINT PDF + WHATSAPP)
-       ======================================================================= -->
-  <script>
-    /**
-     * GANTI URL DI BAWAH INI DENGAN URL WEB APP (/exec) DARI TAHAP 2 (Code.gs)
-     */
-    const API_URL = 'https://script.google.com/macros/s/AKfycbz7tZBhSORnJP1AUrlh3fUmTSPyl1dnQ55wr_tHmj5Yyt4iyzQLjYrXCJz9A1KXngw6Ug/exec';
-
-    const DAFTAR_12_MAPEL = [
-      'Matematika',
-      'Bahasa Indonesia',
-      'PKn',
-      'IPAS',
-      'PJOK',
-      'Bahasa Jawa',
-      'Bahasa Inggris',
-      'Bahasa Arab',
-      'SKI',
-      "Al-Qur'an Hadis",
-      'Akidah Akhlak',
-      'Fikih'
-    ];
-
-    const STORAGE_KEYS = {
-      TOKEN: 'kkgmi10_auth_token',
-      USER: 'kkgmi10_auth_user',
-      VIEW_STATE: 'kkgmi10_active_view',
-      PUBLIC_CACHE: 'kkgmi10_public_cache'
-    };
-
-    const state = {
-      settings: {
-        nama_portal: 'Portal CP & ATP Buku Ajar KKGMI Surabaya 10',
-        subjudul_portal: 'Wadah Kolaborasi Penyusunan Capaian Pembelajaran & Alur Tujuan Pembelajaran Madrasah Ibtidaiyah (Kelas 1–6)',
-        logo_url: 'https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc',
-        tahun_pelajaran: '2026/2027',
-        regulasi_acuan: 'KMA Nomor 450 Tahun 2024',
-        wa_admin: '6285895283075',
-        mode_reset_password: 'OTOMATIS_WA'
-      },
-      cpAtpList: [],
-      pjList: [],
-      adminUsers: [],
-      ajuanPjList: [],
-      resetPwdList: [],
-      currentUser: null,
-      token: null,
-      pdfFilterMode: 'FASE'
-    };
-
-    /* =========================================================================
-       1. INISIALISASI & NAVIGASI VIEW (RELOAD LOGIN & LOGOUT KE LANDING PAGE)
-       ========================================================================= */
-    document.addEventListener('DOMContentLoaded', () => {
-      populateStaticSelects();
-      restoreSessionAndView();
-      loadPublicData(false);
-    });
-
-    function handleLogoFallback(imgEl) {
-      const svgFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-          <rect width="100" height="100" rx="22" fill="#059669"/>
-          <polygon points="50,12 85,32 85,68 50,88 15,68 15,32" fill="none" stroke="#fbbf24" stroke-width="5"/>
-          <text x="50" y="52" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#ffffff" text-anchor="middle">KKGMI</text>
-          <text x="50" y="72" font-family="Arial,sans-serif" font-weight="bold" font-size="16" fill="#fde68a" text-anchor="middle">SBY 10</text>
-        </svg>
-      `);
-      imgEl.onerror = null;
-      imgEl.src = svgFallback;
-    }
-
-    function restoreSessionAndView() {
-      const savedToken = localStorage.getItem(STORAGE_KEYS.TOKEN);
-      const savedUserRaw = localStorage.getItem(STORAGE_KEYS.USER);
-      const savedView = sessionStorage.getItem(STORAGE_KEYS.VIEW_STATE);
-      const hash = window.location.hash;
-
-      if (savedToken && savedUserRaw) {
-        try {
-          state.token = savedToken;
-          state.currentUser = JSON.parse(savedUserRaw);
-          updateAuthHeaderUI();
-          if (hash === '#dashboard' || savedView === 'dashboard') {
-            showView('dashboard');
-            fetchDashboardData();
-            return;
-          }
-        } catch (e) {
-          clearAuthStorage();
-        }
-      }
-
-      // ATURAN KHUSUS: Jika user sedang di halaman Login lalu menekan Reload, tetap di halaman Login
-      if (!state.currentUser && (savedView === 'login' || hash === '#login')) {
-        showView('login');
-      } else {
-        showView('landing');
-      }
-      updateAuthHeaderUI();
-    }
-
-    function showView(viewName) {
-      const landingEl = document.getElementById('landingView');
-      const loginEl = document.getElementById('loginView');
-      const dashEl = document.getElementById('dashboardView');
-
-      landingEl.classList.add('hidden');
-      loginEl.classList.add('hidden');
-      dashEl.classList.add('hidden');
-
-      if (viewName === 'login') {
-        loginEl.classList.remove('hidden');
-        sessionStorage.setItem(STORAGE_KEYS.VIEW_STATE, 'login');
-        if (window.location.hash !== '#login') {
-          history.replaceState(null, '', '#login');
-        }
-      } else if (viewName === 'dashboard' && state.currentUser) {
-        dashEl.classList.remove('hidden');
-        sessionStorage.setItem(STORAGE_KEYS.VIEW_STATE, 'dashboard');
-        if (window.location.hash !== '#dashboard') {
-          history.replaceState(null, '', '#dashboard');
-        }
-      } else {
-        landingEl.classList.remove('hidden');
-        sessionStorage.setItem(STORAGE_KEYS.VIEW_STATE, 'landing');
-        if (window.location.hash === '#login' || window.location.hash === '#dashboard') {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
-      }
-    }
-
-    function navigateToLanding(e) {
-      if (e) e.preventDefault();
-      showView('landing');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function navigateToLogin() {
-      if (state.currentUser) {
-        navigateToDashboard();
-        return;
-      }
-      showView('login');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function navigateToDashboard() {
-      if (!state.currentUser) {
-        navigateToLogin();
-        return;
-      }
-      showView('dashboard');
-      fetchDashboardData();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function handleLogout() {
-      clearAuthStorage();
-      updateAuthHeaderUI();
-      // ATURAN KHUSUS: Saat Logout langsung kembali ke bagian atas Landing Page
-      showView('landing');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      Swal.fire({
-        toast: true,
-        position: 'top-end',
-        icon: 'info',
-        title: 'Anda telah keluar. Kembali ke Landing Page.',
-        showConfirmButton: false,
-        timer: 2600
-      });
-    }
-
-    function clearAuthStorage() {
-      state.token = null;
-      state.currentUser = null;
-      localStorage.removeItem(STORAGE_KEYS.TOKEN);
-      localStorage.removeItem(STORAGE_KEYS.USER);
-      sessionStorage.removeItem(STORAGE_KEYS.VIEW_STATE);
-    }
-
-    function updateAuthHeaderUI() {
-      const desktopBox = document.getElementById('desktopAuthButtons');
-      const mobileBox = document.getElementById('mobileAuthButtons');
-
-      if (state.currentUser) {
-        const firstName = escapeHtml(state.currentUser.nama_lengkap.split(',')[0]);
-        desktopBox.innerHTML = `
-          <button onclick="navigateToDashboard()" class="px-4 py-2 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
-            <i class="fa-solid fa-gauge-high"></i> Ruang ${firstName}
-          </button>
-          <button onclick="handleLogout()" title="Logout" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-bold border border-rose-200 transition">
-            <i class="fa-solid fa-right-from-bracket"></i>
-          </button>
-        `;
-        mobileBox.innerHTML = `
-          <button onclick="navigateToDashboard(); toggleMobileDrawer(false);" class="w-full py-3 px-4 rounded-xl bg-madrasah-600 text-white font-extrabold text-sm flex items-center justify-center gap-2">
-            <i class="fa-solid fa-gauge-high"></i> Buka Ruang Kerja (${firstName})
-          </button>
-          <button onclick="handleLogout(); toggleMobileDrawer(false);" class="w-full py-3 px-4 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm border border-rose-200 flex items-center justify-center gap-2">
-            <i class="fa-solid fa-right-from-bracket"></i> Logout & Kembali ke Landing Page
-          </button>
-        `;
-      } else {
-        desktopBox.innerHTML = `
-          <button onclick="navigateToLogin()" class="px-4 py-2 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white text-sm font-extrabold shadow-sm transition flex items-center gap-2">
-            <i class="fa-solid fa-right-to-bracket"></i> Login PJ / Admin
-          </button>
-        `;
-        mobileBox.innerHTML = `
-          <button onclick="navigateToLogin(); toggleMobileDrawer(false);" class="w-full py-3 px-4 rounded-xl bg-madrasah-600 text-white font-extrabold text-sm flex items-center justify-center gap-2">
-            <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Form Login PJ / Admin
-          </button>
-        `;
-      }
-    }
-
-    function toggleMobileDrawer(forceState) {
-      const drawer = document.getElementById('mobileDrawer');
-      if (typeof forceState === 'boolean') {
-        drawer.classList.toggle('hidden', !forceState);
-      } else {
-        drawer.classList.toggle('hidden');
-      }
-    }
-
-    /* =========================================================================
-       2. KOMUNIKASI API DENGAN GOOGLE APPS SCRIPT (Code.gs)
-       ========================================================================= */
-    async function callApi(action, payloadObj = {}) {
-      if (!API_URL || API_URL.includes('GANTI_DENGAN_URL')) {
-        throw new Error('URL Web App Apps Script (API_URL) belum diisi di dalam file index.html.');
-      }
-
-      const body = Object.assign({ action: action }, payloadObj);
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(body)
-      });
-
-      const data = await res.json();
-      if (data.code === 'UNAUTHORIZED') {
-        handleLogout();
-        throw new Error(data.message || 'Sesi berakhir. Silakan login kembali.');
-      }
-      return data;
-    }
-
-    async function loadPublicData(showToast = false) {
-      // Muat cache instan jika ada agar tampilan langsung muncul cepat
-      const cachedRaw = localStorage.getItem(STORAGE_KEYS.PUBLIC_CACHE);
-      if (cachedRaw && state.cpAtpList.length === 0) {
-        try {
-          const cached = JSON.parse(cachedRaw);
-          applyPublicDataToState(cached);
-        } catch (e) {}
-      }
-
-      try {
-        const res = await callApi('getPublicData');
-        if (res.status === 'success') {
-          localStorage.setItem(STORAGE_KEYS.PUBLIC_CACHE, JSON.stringify(res));
-          applyPublicDataToState(res);
-          if (showToast) {
-            Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Data terbaru dimuat', showConfirmButton: false, timer: 1800 });
-          }
-        }
-      } catch (err) {
-        document.getElementById('publicLoadingState').classList.add('hidden');
-        if (state.cpAtpList.length === 0) {
-          Swal.fire('Perhatian Koneksi API', err.message, 'warning');
-        }
-      }
-    }
-
-    function applyPublicDataToState(data) {
-      if (data.settings) {
-        state.settings = Object.assign(state.settings, data.settings);
-        document.getElementById('heroTitle').innerHTML = escapeHtml(state.settings.nama_portal).replace('KKGMI Surabaya 10', '<span class="text-amber-300">KKGMI Surabaya 10</span>');
-        document.getElementById('heroSubtitle').textContent = state.settings.subjudul_portal;
-        document.getElementById('heroTahunPelajaran').textContent = state.settings.tahun_pelajaran || '2026/2027';
-        if (state.settings.logo_url) {
-          document.getElementById('navLogoImg').src = state.settings.logo_url;
-          document.getElementById('heroCardLogo').src = state.settings.logo_url;
-        }
-      }
-
-      state.cpAtpList = Array.isArray(data.cp_atp) ? data.cp_atp : [];
-      state.pjList = Array.isArray(data.pj_list) ? data.pj_list : [];
-
-      updateHeroStats();
-      renderMapelPills();
-      renderPublicCatalog();
-      renderPublicPjDirectory();
-      updatePdfPreviewCount();
-
-      if (state.currentUser) {
-        renderDashboardCpAtp();
-      }
-    }
-
-    /* =========================================================================
-       3. RENDERING LANDING PAGE, FILTER, & TOMBOL KOMENTAR WHATSAPP PENULIS
-       ========================================================================= */
-    function populateStaticSelects() {
-      const mapelSelectIds = ['filterMapel', 'dashFilterMapel', 'pdfSelectMapel', 'formCpMapel', 'ajuMapel'];
-      mapelSelectIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const keepFirst = id === 'filterMapel' || id === 'dashFilterMapel' || id === 'pdfSelectMapel';
-        const firstOpt = keepFirst ? el.innerHTML : '';
-        el.innerHTML = firstOpt + DAFTAR_12_MAPEL.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
-      });
-
-      const ajuKelasBox = document.getElementById('ajuKelasCheckboxes');
-      if (ajuKelasBox) {
-        ajuKelasBox.innerHTML = [1, 2, 3, 4, 5, 6].map(k => `
-          <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer hover:bg-emerald-50 text-xs font-bold">
-            <input type="checkbox" name="ajuKelasItem" value="${k}" class="accent-emerald-600" />
-            <span>Kls ${k}</span>
-          </label>
-        `).join('');
-      }
-    }
-
-    function updateHeroStats() {
-      const total = state.cpAtpList.length;
-      const faseA = state.cpAtpList.filter(i => i.fase === 'Fase A').length;
-      const faseB = state.cpAtpList.filter(i => i.fase === 'Fase B').length;
-      const faseC = state.cpAtpList.filter(i => i.fase === 'Fase C').length;
-
-      document.getElementById('statTotalCp').textContent = total;
-      document.getElementById('statFaseA').textContent = faseA;
-      document.getElementById('statFaseB').textContent = faseB;
-      document.getElementById('statFaseC').textContent = faseC;
-    }
-
-    function renderMapelPills() {
-      const currentMapel = document.getElementById('filterMapel').value;
-      const box = document.getElementById('mapelPillsContainer');
-      const allBtnClass = currentMapel === 'ALL'
-        ? 'bg-madrasah-600 text-white border-madrasah-600'
-        : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-emerald-50';
-
-      let html = `<button onclick="selectQuickMapel('ALL')" class="px-3 py-1.5 rounded-full text-xs font-bold border shrink-0 transition ${allBtnClass}">Semua Mapel</button>`;
-
-      DAFTAR_12_MAPEL.forEach(m => {
-        const active = currentMapel === m;
-        const cls = active
-          ? 'bg-madrasah-600 text-white border-madrasah-600 shadow-sm'
-          : 'bg-white text-slate-700 border-slate-200 hover:border-madrasah-400 hover:bg-emerald-50';
-        html += `<button onclick="selectQuickMapel('${escapeJs(m)}')" class="px-3 py-1.5 rounded-full text-xs font-bold border shrink-0 transition ${cls}">${escapeHtml(m)}</button>`;
-      });
-
-      box.innerHTML = html;
-    }
-
-    function selectQuickMapel(mapel) {
-      document.getElementById('filterMapel').value = mapel;
-      renderMapelPills();
-      renderPublicCatalog();
-    }
-
-    function quickFilterFase(fase) {
-      document.getElementById('filterFase').value = fase;
-      document.getElementById('filterKelas').value = 'ALL';
-      renderPublicCatalog();
-      document.getElementById('katalogCpAtp').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function onFilterFaseChange() {
-      const fase = document.getElementById('filterFase').value;
-      const kelasEl = document.getElementById('filterKelas');
-      if (fase === 'Fase A' && !['ALL', '1', '2'].includes(kelasEl.value)) kelasEl.value = 'ALL';
-      if (fase === 'Fase B' && !['ALL', '3', '4'].includes(kelasEl.value)) kelasEl.value = 'ALL';
-      if (fase === 'Fase C' && !['ALL', '5', '6'].includes(kelasEl.value)) kelasEl.value = 'ALL';
-      renderPublicCatalog();
-    }
-
-    function resetPublicFilters() {
-      document.getElementById('filterFase').value = 'ALL';
-      document.getElementById('filterKelas').value = 'ALL';
-      document.getElementById('filterMapel').value = 'ALL';
-      document.getElementById('filterSearch').value = '';
-      renderMapelPills();
-      renderPublicCatalog();
-    }
-
-    function getFilteredCpAtp(faseVal, kelasVal, mapelVal, searchVal) {
-      const q = (searchVal || '').toLowerCase().trim();
-      return state.cpAtpList.filter(item => {
-        if (faseVal !== 'ALL' && item.fase !== faseVal) return false;
-        if (kelasVal !== 'ALL' && String(item.kelas) !== String(kelasVal)) return false;
-        if (mapelVal !== 'ALL' && item.mapel !== mapelVal) return false;
-        if (q) {
-          const hay = `${item.mapel} ${item.elemen} ${item.bab_buku} ${item.capaian_pembelajaran} ${item.alur_tujuan_pembelajaran} ${item.nama_penulis} ${item.madrasah_penulis}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      }).sort((a, b) => Number(a.kelas) - Number(b.kelas) || a.mapel.localeCompare(b.mapel));
-    }
-
-    function renderPublicCatalog() {
-      document.getElementById('publicLoadingState').classList.add('hidden');
-      const faseVal = document.getElementById('filterFase').value;
-      const kelasVal = document.getElementById('filterKelas').value;
-      const mapelVal = document.getElementById('filterMapel').value;
-      const searchVal = document.getElementById('filterSearch').value;
-
-      renderMapelPills();
-
-      const items = getFilteredCpAtp(faseVal, kelasVal, mapelVal, searchVal);
-      document.getElementById('filteredCountText').textContent = items.length;
-
-      const gridEl = document.getElementById('publicCatalogGrid');
-      const emptyEl = document.getElementById('publicEmptyState');
-
-      if (items.length === 0) {
-        gridEl.classList.add('hidden');
-        emptyEl.classList.remove('hidden');
-        return;
-      }
-
-      emptyEl.classList.add('hidden');
-      gridEl.classList.remove('hidden');
-
-      gridEl.innerHTML = items.map(item => {
-        const atpLines = splitAtpBullets(item.alur_tujuan_pembelajaran);
-        const waLink = buildWhatsappCommentUrl(item);
-        const statusBadge = item.status_validasi === 'Tervalidasi'
-          ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-madrasah-800"><i class="fa-solid fa-circle-check mr-1"></i>Tervalidasi</span>'
-          : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-clock mr-1"></i>' + escapeHtml(item.status_validasi) + '</span>';
-
-        const faseColor = item.fase === 'Fase A'
-          ? 'bg-emerald-600 text-white'
-          : (item.fase === 'Fase B' ? 'bg-sky-600 text-white' : 'bg-amber-500 text-slate-950');
-
-        return `
-          <article class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm card-hover flex flex-col justify-between space-y-4">
-            <div class="space-y-3.5">
-              <!-- Top Badges -->
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${faseColor}">
-                    ${escapeHtml(item.fase)} • Kelas ${escapeHtml(item.kelas)}
-                  </span>
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-800">
-                    ${escapeHtml(item.mapel)}
-                  </span>
-                  ${item.alokasi_jp ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">${escapeHtml(item.alokasi_jp)}</span>` : ''}
-                </div>
-                ${statusBadge}
-              </div>
-
-              <!-- Rencana Bab Buku & Elemen -->
-              <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-madrasah-700">
-                  Elemen: ${escapeHtml(item.elemen)}
-                </div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
-                  ${escapeHtml(item.bab_buku || 'Rencana Bab Buku Ajar')}
-                </h3>
-              </div>
-
-              <!-- Box Capaian Pembelajaran -->
-              <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
-                <div class="text-[11px] font-extrabold uppercase text-madrasah-800 mb-1">
-                  <i class="fa-solid fa-bullseye mr-1"></i> Capaian Pembelajaran (CP)
-                </div>
-                <p class="text-xs sm:text-sm text-slate-800 arabic-support leading-relaxed">
-                  ${escapeHtml(item.capaian_pembelajaran)}
-                </p>
-              </div>
-
-              <!-- Daftar Alur Tujuan Pembelajaran -->
-              <div>
-                <div class="text-[11px] font-extrabold uppercase text-slate-600 mb-1.5">
-                  <i class="fa-solid fa-list-ol mr-1 text-sky-600"></i> Alur Tujuan Pembelajaran (ATP)
-                </div>
-                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 arabic-support">
-                  ${atpLines.map(line => `
-                    <li class="flex items-start gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
-                      <i class="fa-solid fa-check text-madrasah-600 text-xs mt-1 shrink-0"></i>
-                      <span>${escapeHtml(line)}</span>
-                    </li>
-                  `).join('')}
-                </ul>
-              </div>
-
-              ${item.nilai_p5_ppra ? `
-                <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
-                  <span class="font-bold text-amber-700"><i class="fa-solid fa-seedling mr-1"></i>P5-PPRA:</span>
-                  <span>${escapeHtml(item.nilai_p5_ppra)}</span>
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- Footer Penulis & Tombol Komentar via WhatsApp -->
-            <div class="pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="text-xs font-extrabold text-slate-900 truncate">
-                  <i class="fa-solid fa-pen-nib text-madrasah-600 mr-1"></i> ${escapeHtml(item.nama_penulis)}
-                </div>
-                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.madrasah_penulis)}</div>
-              </div>
-
-              <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-2 shrink-0">
-                <i class="fa-brands fa-whatsapp text-base"></i> Komentar ke Penulis
-              </a>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function buildWhatsappCommentUrl(item) {
-      const wa = normalizeWaClient(item.wa_penulis) || normalizeWaClient(state.settings.wa_admin);
-      const pesan = [
-        `Assalamu'alaikum Wr. Wb. Bapak/Ibu *${item.nama_penulis}* (${item.madrasah_penulis}).`,
-        ``,
-        `Saya menelaah rujukan *CP & ATP Buku Ajar KKGMI Surabaya 10* pada:`,
-        `• *Mapel:* ${item.mapel}`,
-        `• *Kelas / Fase:* Kelas ${item.kelas} (${item.fase})`,
-        `• *Elemen:* ${item.elemen}`,
-        `• *Rencana Bab:* ${item.bab_buku}`,
-        ``,
-        `Izin memberikan masukan/komentar sebagai bahan pertimbangan buku ajar dari madrasah kami:`
-      ].join('\n');
-      return `https://wa.me/${wa}?text=${encodeURIComponent(pesan)}`;
-    }
-
-    function renderPublicPjDirectory() {
-      const box = document.getElementById('publicPjGrid');
-      const pjOnly = state.pjList.filter(p => p.role !== 'Admin');
-      if (pjOnly.length === 0) {
-        box.innerHTML = '<p class="text-xs text-slate-500 col-span-full">Daftar koordinator mapel akan tampil otomatis saat data dimuat.</p>';
-        return;
-      }
-
-      box.innerHTML = pjOnly.map(pj => {
-        const wa = normalizeWaClient(pj.no_wa);
-        const msg = `Assalamu'alaikum Bapak/Ibu ${pj.nama_lengkap}, Koordinator Mapel ${pj.mapel_ampu} (Kelas ${pj.kelas_ampu}) KKGMI Surabaya 10. Izin berdiskusi mengenai penyusunan CP & ATP Buku Ajar.`;
-        return `
-          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <img src="${escapeHtml(pj.foto_url || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(pj.nama_lengkap))}" alt="${escapeHtml(pj.nama_lengkap)}" class="w-11 h-11 rounded-xl object-cover border border-emerald-200 shrink-0" />
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${escapeHtml(pj.nama_lengkap)}</div>
-                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(pj.madrasah)}</div>
-                <div class="text-[11px] font-bold text-madrasah-700 mt-0.5 truncate">
-                  ${escapeHtml(pj.mapel_ampu)} • Kls ${escapeHtml(pj.kelas_ampu)}
-                </div>
-              </div>
-            </div>
-            ${wa ? `
-              <a href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" title="Hubungi via WhatsApp" class="w-9 h-9 rounded-xl bg-emerald-100 hover:bg-emerald-600 text-emerald-700 hover:text-white flex items-center justify-center transition shrink-0">
-                <i class="fa-brands fa-whatsapp text-base"></i>
-              </a>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    /* =========================================================================
-       4. FITUR CETAK FILE PDF RESMI PER FASE ATAU JENJANG KELAS
-       ========================================================================= */
-    function openPrintPdfModal() {
-      // Sinkronkan filter modal dengan filter aktif di katalog jika ada
-      const activeFase = document.getElementById('filterFase').value;
-      const activeKelas = document.getElementById('filterKelas').value;
-      const activeMapel = document.getElementById('filterMapel').value;
-
-      if (activeKelas !== 'ALL') {
-        setPdfFilterMode('KELAS');
-        document.getElementById('pdfSelectKelas').value = activeKelas;
-      } else {
-        setPdfFilterMode('FASE');
-        document.getElementById('pdfSelectFase').value = activeFase;
-      }
-      document.getElementById('pdfSelectMapel').value = activeMapel;
-
-      updatePdfPreviewCount();
-      openModal('printPdfModal');
-    }
-
-    function setPdfFilterMode(mode) {
-      state.pdfFilterMode = mode;
-      const faseBtn = document.getElementById('pdfModeFaseBtn');
-      const kelasBtn = document.getElementById('pdfModeKelasBtn');
-      const faseBox = document.getElementById('pdfFaseSelectBox');
-      const kelasBox = document.getElementById('pdfKelasSelectBox');
-
-      if (mode === 'FASE') {
-        faseBtn.className = 'p-3 rounded-2xl border-2 border-madrasah-600 bg-emerald-50 text-madrasah-900 text-xs font-extrabold text-left';
-        kelasBtn.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 text-xs font-extrabold text-left';
-        faseBox.classList.remove('hidden');
-        kelasBox.classList.add('hidden');
-      } else {
-        kelasBtn.className = 'p-3 rounded-2xl border-2 border-sky-600 bg-sky-50 text-sky-900 text-xs font-extrabold text-left';
-        faseBtn.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 text-xs font-extrabold text-left';
-        kelasBox.classList.remove('hidden');
-        faseBox.classList.add('hidden');
-      }
-      updatePdfPreviewCount();
-    }
-
-    function getItemsForPdfExport() {
-      const mapelVal = document.getElementById('pdfSelectMapel').value;
-      const statusVal = document.getElementById('pdfSelectStatus').value;
-
-      let faseVal = 'ALL';
-      let kelasVal = 'ALL';
-      let labelScope = '';
-
-      if (state.pdfFilterMode === 'FASE') {
-        faseVal = document.getElementById('pdfSelectFase').value;
-        labelScope = faseVal === 'ALL' ? 'SEMUA FASE (FASE A, FASE B, DAN FASE C)' : `${faseVal.toUpperCase()} (${getKelasRangeByFase(faseVal)})`;
-      } else {
-        kelasVal = document.getElementById('pdfSelectKelas').value;
-        labelScope = `JENJANG KELAS ${kelasVal} (${getFaseByKelasClient(kelasVal).toUpperCase()})`;
-      }
-
-      const items = state.cpAtpList.filter(item => {
-        if (faseVal !== 'ALL' && item.fase !== faseVal) return false;
-        if (kelasVal !== 'ALL' && String(item.kelas) !== String(kelasVal)) return false;
-        if (mapelVal !== 'ALL' && item.mapel !== mapelVal) return false;
-        if (statusVal !== 'ALL' && item.status_validasi !== statusVal) return false;
-        return true;
-      }).sort((a, b) => Number(a.kelas) - Number(b.kelas) || a.mapel.localeCompare(b.mapel));
-
-      return { items, labelScope, mapelVal, statusVal };
-    }
-
-    function updatePdfPreviewCount() {
-      const { items } = getItemsForPdfExport();
-      document.getElementById('pdfMatchCount').textContent = items.length;
-    }
-
-    function buildOfficialDocumentHtml(items, labelScope, mapelVal) {
-      const tanggalCetak = new Date().toLocaleDateString('id-ID', {
-        day: 'numeric', month: 'long', year: 'numeric'
-      });
-      const logoUrl = state.settings.logo_url || 'https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc';
-      const tahunPelajaran = state.settings.tahun_pelajaran || '2026/2027';
-      const regulasi = state.settings.regulasi_acuan || 'KMA Nomor 450 Tahun 2024';
-
-      const rowsHtml = items.map((item, idx) => {
-        const atpItems = splitAtpBullets(item.alur_tujuan_pembelajaran)
-          .map(line => `<div style="margin-bottom:4px;">• ${escapeHtml(line)}</div>`)
-          .join('');
-
-        return `
-          <tr>
-            <td style="text-align:center; width:32px;">${idx + 1}</td>
-            <td style="width:95px;">
-              <strong>Kelas ${escapeHtml(item.kelas)}</strong><br/>
-              <span style="color:#047857;">(${escapeHtml(item.fase)})</span><br/>
-              <span style="font-size:8pt; color:#334155;">${escapeHtml(item.alokasi_jp || '-')}</span>
-            </td>
-            <td style="width:130px;">
-              <strong>${escapeHtml(item.mapel)}</strong><br/>
-              <span style="font-size:8.5pt; color:#1e293b;">Elemen: ${escapeHtml(item.elemen)}</span>
-            </td>
-            <td style="width:28%; font-family:'Plus Jakarta Sans','Amiri',serif;">
-              ${escapeHtml(item.capaian_pembelajaran)}
-            </td>
-            <td style="font-family:'Plus Jakarta Sans','Amiri',serif;">
-              <div style="font-weight:bold; color:#064e3b; margin-bottom:4px;">${escapeHtml(item.bab_buku || '')}</div>
-              ${atpItems}
-              ${item.nilai_p5_ppra ? `<div style="margin-top:4px; font-size:8pt; color:#92400e;"><em>P5-PPRA: ${escapeHtml(item.nilai_p5_ppra)}</em></div>` : ''}
-            </td>
-            <td style="width:135px; font-size:8.5pt;">
-              <strong>${escapeHtml(item.nama_penulis)}</strong><br/>
-              <span>${escapeHtml(item.madrasah_penulis)}</span><br/>
-              <span style="color:#047857; font-weight:bold;">[${escapeHtml(item.status_validasi)}]</span>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      return `
-        <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif; color:#0f172a;">
-          <!-- KOP RESMI KKGMI SURABAYA 10 -->
-          <table style="width:100%; border-bottom:3px double #064e3b; padding-bottom:8px; margin-bottom:12px;">
-            <tr>
-              <td style="width:72px; text-align:center; vertical-align:middle;">
-                <img src="${escapeHtml(logoUrl)}" style="width:60px; height:60px; object-fit:contain;" />
-              </td>
-              <td style="text-align:center; vertical-align:middle;">
-                <div style="font-size:13pt; font-weight:800; color:#064e3b; letter-spacing:0.3px;">
-                  KELOMPOK KERJA GURU MADRASAH IBTIDAIYAH (KKGMI) SURABAYA 10
-                </div>
-                <div style="font-size:11pt; font-weight:700; color:#0f172a; margin-top:2px;">
-                  DOKUMEN RUJUKAN CAPAIAN PEMBELAJARAN (CP) & ALUR TUJUAN PEMBELAJARAN (ATP) BUKU AJAR
-                </div>
-                <div style="font-size:8.5pt; color:#475569; margin-top:2px;">
-                  Acuan Kurikulum: ${escapeHtml(regulasi)} • Tahun Pelajaran ${escapeHtml(tahunPelajaran)} • Portal: kkgmisurabaya10.com
-                </div>
-              </td>
-              <td style="width:72px;"></td>
-            </tr>
-          </table>
-
-          <!-- IDENTITAS FILTER CETAK -->
-          <table style="width:100%; font-size:9pt; margin-bottom:8px; background:#f8fafc; border:1px solid #cbd5e1;">
-            <tr>
-              <td style="padding:6px 10px;"><strong>Cakupan Dokumen:</strong> ${escapeHtml(labelScope)}</td>
-              <td style="padding:6px 10px;"><strong>Mata Pelajaran:</strong> ${mapelVal === 'ALL' ? 'Semua Mata Pelajaran (12 Mapel)' : escapeHtml(mapelVal)}</td>
-              <td style="padding:6px 10px; text-align:right;"><strong>Tanggal Cetak:</strong> ${escapeHtml(tanggalCetak)}</td>
-            </tr>
-          </table>
-
-          <!-- TABEL UTAMA CP & ATP -->
-          <table class="print-table" border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse;">
-            <thead>
-              <tr style="background:#ecfdf5; color:#064e3b;">
-                <th>No</th>
-                <th>Kelas / Fase</th>
-                <th>Mapel & Elemen</th>
-                <th>Capaian Pembelajaran (CP)</th>
-                <th>Rencana Bab & Alur Tujuan Pembelajaran (ATP)</th>
-                <th>Penulis & Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rowsHtml}
-            </tbody>
-          </table>
-
-          <!-- BLOK PENGESAHAN -->
-          <table class="print-signature" style="width:100%; margin-top:24px; font-size:9.5pt;">
-            <tr>
-              <td style="width:50%; text-align:center; vertical-align:top;">
-                <div>Mengetahui,</div>
-                <div style="font-weight:bold;">Ketua KKGMI Surabaya 10</div>
-                <div style="height:58px;"></div>
-                <div style="font-weight:bold; text-decoration:underline;">Wolyono, S.Pd.</div>
-              </td>
-              <td style="width:50%; text-align:center; vertical-align:top;">
-                <div>Surabaya, ${escapeHtml(tanggalCetak)}</div>
-                <div style="font-weight:bold;">Koordinator Tim Penyusun Buku Ajar</div>
-                <div style="height:58px;"></div>
-                <div style="font-weight:bold; text-decoration:underline;">Tim Pengembang Kurikulum KKGMI 10</div>
-              </td>
-            </tr>
-          </table>
-        </div>
-      `;
-    }
-
-    function executePrintPdf() {
-      const { items, labelScope, mapelVal } = getItemsForPdfExport();
-      if (items.length === 0) {
-        Swal.fire('Data Kosong', 'Tidak ada data CP & ATP yang sesuai dengan pilihan Fase/Kelas tersebut.', 'warning');
-        return;
-      }
-
-      const printArea = document.getElementById('printSheetArea');
-      printArea.innerHTML = buildOfficialDocumentHtml(items, labelScope, mapelVal);
-      closeModal('printPdfModal');
-
-      setTimeout(() => {
-        window.print();
-      }, 250);
-    }
-
-    function executeExportWord() {
-      const { items, labelScope, mapelVal } = getItemsForPdfExport();
-      if (items.length === 0) {
-        Swal.fire('Data Kosong', 'Tidak ada data CP & ATP yang sesuai dengan pilihan Fase/Kelas tersebut.', 'warning');
-        return;
-      }
-
-      const docBody = buildOfficialDocumentHtml(items, labelScope, mapelVal);
-      const fullHtml = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset='utf-8'><title>CP ATP KKGMI Surabaya 10</title></head>
-        <body>${docBody}</body></html>
-      `;
-
-      const blob = new Blob(['\ufeff', fullHtml], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const slug = labelScope.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-      a.href = url;
-      a.download = `CP_ATP_KKGMI10_${slug}.doc`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      closeModal('printPdfModal');
-    }
-
-    /* =========================================================================
-       5. LOGIN, DASHBOARD PJ/ADMIN, CRUD CP-ATP & PEMBATASAN HAK AKSES
-       ========================================================================= */
-    async function handleLoginSubmit(e) {
-      e.preventDefault();
-      const username = document.getElementById('loginUsername').value.trim();
-      const password = document.getElementById('loginPassword').value.trim();
-      const btn = document.getElementById('loginSubmitBtn');
-
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi Akun...';
-
-      try {
-        const res = await callApi('login', { username, password });
-        if (res.status !== 'success') {
-          Swal.fire('Login Gagal', res.message || 'Periksa kembali username dan kata sandi Anda.', 'error');
-          return;
-        }
-
-        state.token = res.token;
-        state.currentUser = res.user;
-        localStorage.setItem(STORAGE_KEYS.TOKEN, res.token);
-        localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(res.user));
-
-        document.getElementById('loginPassword').value = '';
-        updateAuthHeaderUI();
-        navigateToDashboard();
-
-        Swal.fire({
-          toast: true,
-          position: 'top-end',
-          icon: 'success',
-          title: res.message,
-          showConfirmButton: false,
-          timer: 2500
-        });
-      } catch (err) {
-        Swal.fire('Gagal Terhubung', err.message, 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk Sekarang';
-      }
-    }
-
-    async function fetchDashboardData() {
-      if (!state.token || !state.currentUser) return;
-      renderDashboardHeaderInfo();
-
-      try {
-        const res = await callApi('getDashboardData', { token: state.token });
-        if (res.status === 'success') {
-          state.currentUser = res.user;
-          localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(res.user));
-          applyPublicDataToState(res);
-          renderDashboardHeaderInfo();
-
-          if (res.user.role === 'Admin') {
-            state.adminUsers = res.admin_users || [];
-            state.ajuanPjList = res.ajuan_pj || [];
-            state.resetPwdList = res.reset_password || [];
-            renderAdminPanels();
-          }
-        }
-      } catch (err) {
-        console.error(err);
-      }
-    }
-
-    function renderDashboardHeaderInfo() {
-      const u = state.currentUser;
-      if (!u) return;
-
-      document.getElementById('dashUserAvatar').src = u.foto_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(u.nama_lengkap)}&background=059669&color=fff`;
-      document.getElementById('dashUserName').textContent = u.nama_lengkap;
-      document.getElementById('dashUserMadrasah').textContent = `${u.madrasah} • WA: ${u.no_wa}`;
-
-      const isAdmin = u.role === 'Admin';
-      const roleBadge = document.getElementById('dashUserRoleBadge');
-      roleBadge.textContent = isAdmin ? 'Super Admin KKGMI 10' : 'PJ / Koordinator Mapel';
-      roleBadge.className = isAdmin
-        ? 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800'
-        : 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-madrasah-800';
-
-      document.getElementById('dashAllowedScopeText').textContent = isAdmin
-        ? 'SELURUH MAPEL (12 MAPEL) & SELURUH KELAS (1–6)'
-        : `${u.mapel_ampu} • Kelas ${u.kelas_ampu}`;
-
-      // Tampilkan / sembunyikan tab Admin
-      document.querySelectorAll('.admin-only-tab').forEach(el => {
-        el.classList.toggle('hidden', !isAdmin);
-      });
-
-      // Isi form profil
-      document.getElementById('profUsername').value = u.username;
-      document.getElementById('profRoleScope').value = isAdmin ? 'Admin (Semua Mapel & Kelas)' : `PJ (${u.mapel_ampu} — Kelas ${u.kelas_ampu})`;
-      document.getElementById('profNama').value = u.nama_lengkap;
-      document.getElementById('profMadrasah').value = u.madrasah;
-      document.getElementById('profWa').value = u.no_wa;
-      document.getElementById('profFoto').value = u.foto_url || '';
-
-      renderDashboardCpAtp();
-    }
-
-    function switchDashTab(tabName) {
-      document.querySelectorAll('.dash-tab-panel').forEach(p => p.classList.add('hidden'));
-      document.querySelectorAll('.dash-tab-btn').forEach(b => {
-        b.classList.remove('bg-madrasah-600', 'text-white', 'shadow-sm');
-        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
-      });
-
-      const targetPanel = document.getElementById(`dashTab-${tabName}`);
-      const targetBtn = document.getElementById(`tabBtn-${tabName}`);
-      if (targetPanel) targetPanel.classList.remove('hidden');
-      if (targetBtn) {
-        targetBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
-        targetBtn.classList.add('bg-madrasah-600', 'text-white', 'shadow-sm');
-      }
-    }
-
-    function canCurrentUserManageRow(item) {
-      const u = state.currentUser;
-      if (!u) return false;
-      if (u.role === 'Admin') return true;
-
-      const allowedMapels = String(u.mapel_ampu || '').split(',').map(s => s.trim().toLowerCase());
-      const allowedKelas = String(u.kelas_ampu || '').split(',').map(s => s.trim());
-
-      const mapelOk = allowedMapels.includes('all') || allowedMapels.includes(String(item.mapel).trim().toLowerCase());
-      const kelasOk = allowedKelas.includes('ALL') || allowedKelas.includes(String(item.kelas).trim());
-      return mapelOk && kelasOk;
-    }
-
-    function renderDashboardCpAtp() {
-      const scope = document.getElementById('dashFilterScope').value;
-      const kelasVal = document.getElementById('dashFilterKelas').value;
-      const mapelVal = document.getElementById('dashFilterMapel').value;
-      const q = document.getElementById('dashFilterSearch').value.toLowerCase().trim();
-      const isAdmin = state.currentUser && state.currentUser.role === 'Admin';
-
-      const rows = state.cpAtpList.filter(item => {
-        if (scope === 'MINE' && !canCurrentUserManageRow(item)) return false;
-        if (kelasVal !== 'ALL' && String(item.kelas) !== String(kelasVal)) return false;
-        if (mapelVal !== 'ALL' && item.mapel !== mapelVal) return false;
-        if (q) {
-          const hay = `${item.mapel} ${item.elemen} ${item.bab_buku} ${item.nama_penulis}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      }).sort((a, b) => Number(a.kelas) - Number(b.kelas) || a.mapel.localeCompare(b.mapel));
-
-      const container = document.getElementById('dashCpAtpList');
-      if (rows.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-10 text-slate-500 text-sm">
-            Belum ada data CP & ATP pada filter ini. Klik tombol <strong>"Input CP & ATP Baru"</strong> untuk mulai menambahkan.
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = rows.map(item => {
-        const editable = canCurrentUserManageRow(item);
-        const atpList = splitAtpBullets(item.alur_tujuan_pembelajaran);
-
-        return `
-          <div class="p-4 sm:p-5 rounded-2xl border ${editable ? 'border-emerald-200 bg-white' : 'border-slate-200 bg-slate-50/70'} space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-madrasah-600 text-white">${escapeHtml(item.fase)} • Kelas ${escapeHtml(item.kelas)}</span>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-800">${escapeHtml(item.mapel)}</span>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(item.status_validasi)}</span>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2">
-                ${isAdmin ? `
-                  <button onclick="adminToggleValidasi('${escapeJs(item.id_cpatp)}', '${item.status_validasi === 'Tervalidasi' ? 'Menunggu Review' : 'Tervalidasi'}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200">
-                    <i class="fa-solid fa-check-double mr-1"></i>${item.status_validasi === 'Tervalidasi' ? 'Batalkan Validasi' : 'Validasi Sekarang'}
-                  </button>
-                ` : ''}
-
-                ${editable ? `
-                  <button onclick="openCpAtpFormModal('${escapeJs(item.id_cpatp)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200">
-                    <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
-                  </button>
-                  <button onclick="confirmDeleteCpAtp('${escapeJs(item.id_cpatp)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">
-                    <i class="fa-solid fa-trash mr-1"></i>Hapus
-                  </button>
-                ` : `
-                  <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 text-slate-600">
-                    <i class="fa-solid fa-lock mr-1"></i>Di Luar Wewenang Mapel/Kelas Anda
-                  </span>
-                `}
-              </div>
-            </div>
-
-            <div>
-              <div class="text-xs font-bold text-madrasah-700">Elemen: ${escapeHtml(item.elemen)} (${escapeHtml(item.alokasi_jp || '-')})</div>
-              <div class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(item.bab_buku)}</div>
-            </div>
-
-            <p class="text-xs sm:text-sm text-slate-700 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 arabic-support">
-              <strong>CP:</strong> ${escapeHtml(item.capaian_pembelajaran)}
-            </p>
-
-            <div class="text-xs text-slate-700 space-y-1 arabic-support">
-              <strong>ATP (${atpList.length} butir):</strong>
-              ${atpList.map(b => `<div class="pl-3">• ${escapeHtml(b)}</div>`).join('')}
-            </div>
-
-            <div class="text-[11px] text-slate-500 pt-1">
-              Penulis: <strong>${escapeHtml(item.nama_penulis)}</strong> (${escapeHtml(item.madrasah_penulis)}) • Diperbarui: ${escapeHtml(item.updated_at)}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openCpAtpFormModal(editId = '') {
-      const u = state.currentUser;
-      if (!u) return;
-
-      const isAdmin = u.role === 'Admin';
-      const mapelSelect = document.getElementById('formCpMapel');
-      const kelasSelect = document.getElementById('formCpKelas');
-
-      // Kunci pilihan Mapel & Kelas sesuai pembatasan PJ
-      const allowedMapels = isAdmin
-        ? DAFTAR_12_MAPEL
-        : DAFTAR_12_MAPEL.filter(m => String(u.mapel_ampu).split(',').map(x => x.trim().toLowerCase()).includes(m.toLowerCase()));
-
-      const allowedKelas = isAdmin
-        ? ['1', '2', '3', '4', '5', '6']
-        : String(u.kelas_ampu).split(',').map(k => k.trim()).filter(Boolean);
-
-      mapelSelect.innerHTML = allowedMapels.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
-      kelasSelect.innerHTML = allowedKelas.map(k => `<option value="${escapeHtml(k)}">Kelas ${escapeHtml(k)}</option>`).join('');
-
-      document.getElementById('formCpStatusBox').classList.toggle('hidden', !isAdmin);
-
-      if (editId) {
-        const item = state.cpAtpList.find(x => x.id_cpatp === editId);
-        if (!item) return;
-        document.getElementById('cpAtpModalTitle').textContent = `Edit CP & ATP (${item.id_cpatp})`;
-        document.getElementById('formCpId').value = item.id_cpatp;
-        mapelSelect.value = item.mapel;
-        kelasSelect.value = String(item.kelas);
-        document.getElementById('formCpElemen').value = item.elemen;
-        document.getElementById('formCpJp').value = item.alokasi_jp;
-        document.getElementById('formCpBab').value = item.bab_buku;
-        document.getElementById('formCpText').value = item.capaian_pembelajaran;
-        document.getElementById('formAtpText').value = splitAtpBullets(item.alur_tujuan_pembelajaran).join('\n');
-        document.getElementById('formCpP5').value = item.nilai_p5_ppra || '';
-        if (isAdmin) document.getElementById('formCpStatus').value = item.status_validasi || 'Tervalidasi';
-      } else {
-        document.getElementById('cpAtpModalTitle').textContent = 'Tambah CP & ATP Baru';
-        document.getElementById('cpAtpForm').reset();
-        document.getElementById('formCpId').value = '';
-        if (allowedMapels.length > 0) mapelSelect.value = allowedMapels[0];
-        if (allowedKelas.length > 0) kelasSelect.value = allowedKelas[0];
-      }
-
-      updateFormAutoFase();
-      openModal('cpAtpFormModal');
-    }
-
-    function updateFormAutoFase() {
-      const k = document.getElementById('formCpKelas').value;
-      document.getElementById('formCpFase').value = getFaseByKelasClient(k);
-    }
-
-    async function handleSaveCpAtpSubmit(e) {
-      e.preventDefault();
-      const btn = document.getElementById('saveCpAtpBtn');
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
-
-      const atpRawLines = document.getElementById('formAtpText').value
-        .split('\n')
-        .map(s => s.trim())
-        .filter(Boolean)
-        .join(' | ');
-
-      const payload = {
-        id_cpatp: document.getElementById('formCpId').value,
-        mapel: document.getElementById('formCpMapel').value,
-        kelas: document.getElementById('formCpKelas').value,
-        elemen: document.getElementById('formCpElemen').value.trim(),
-        alokasi_jp: document.getElementById('formCpJp').value.trim(),
-        bab_buku: document.getElementById('formCpBab').value.trim(),
-        capaian_pembelajaran: document.getElementById('formCpText').value.trim(),
-        alur_tujuan_pembelajaran: atpRawLines,
-        nilai_p5_ppra: document.getElementById('formCpP5').value.trim(),
-        status_validasi: document.getElementById('formCpStatus').value
-      };
-
-      try {
-        const res = await callApi('saveCpAtp', { token: state.token, payload });
-        if (res.status === 'success') {
-          closeModal('cpAtpFormModal');
-          await fetchDashboardData();
-          Swal.fire('Berhasil Disimpan', res.message, 'success');
-        } else {
-          Swal.fire('Gagal Menyimpan', res.message, 'error');
-        }
-      } catch (err) {
-        Swal.fire('Kesalahan', err.message, 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan CP & ATP';
-      }
-    }
-
-    async function confirmDeleteCpAtp(idCpAtp) {
-      const conf = await Swal.fire({
-        title: 'Hapus Data CP & ATP?',
-        text: `Dokumen ${idCpAtp} akan dihapus permanen dari rujukan buku ajar.`,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#e11d48',
-        confirmButtonText: 'Ya, Hapus',
-        cancelButtonText: 'Batal'
-      });
-
-      if (!conf.isConfirmed) return;
-
-      try {
-        const res = await callApi('deleteCpAtp', { token: state.token, id_cpatp: idCpAtp });
-        if (res.status === 'success') {
-          await fetchDashboardData();
-          Swal.fire('Terhapus', res.message, 'success');
-        } else {
-          Swal.fire('Gagal', res.message, 'error');
-        }
-      } catch (err) {
-        Swal.fire('Kesalahan', err.message, 'error');
-      }
-    }
-
-    async function adminToggleValidasi(idCpAtp, statusBaru) {
-      try {
-        const res = await callApi('validateCpAtp', {
-          token: state.token,
-          id_cpatp: idCpAtp,
-          status_validasi: statusBaru
-        });
-        if (res.status === 'success') {
-          await fetchDashboardData();
-          Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: res.message, showConfirmButton: false, timer: 2000 });
-        }
-      } catch (err) {
-        Swal.fire('Kesalahan', err.message, 'error');
-      }
-    }
-
-    /* =========================================================================
-       6. PROFIL, AJUAN PJ, RESET PASSWORD, & PANEL ADMIN
-       ========================================================================= */
-    async function handleProfileSave(e) {
-      e.preventDefault();
-      const payload = {
-        nama_lengkap: document.getElementById('profNama').value.trim(),
-        madrasah: document.getElementById('profMadrasah').value.trim(),
-        no_wa: document.getElementById('profWa').value.trim(),
-        foto_url: document.getElementById('profFoto').value.trim(),
-        password_baru: document.getElementById('profPasswordBaru').value.trim()
-      };
-
-      try {
-        const res = await callApi('updateProfile', { token: state.token, payload });
-        if (res.status === 'success') {
-          state.token = res.token;
-          state.currentUser = res.user;
-          localStorage.setItem(STORAGE_KEYS.TOKEN, res.token);
-          localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(res.user));
-          document.getElementById('profPasswordBaru').value = '';
-          updateAuthHeaderUI();
-          await fetchDashboardData();
-          Swal.fire('Profil Diperbarui', res.message, 'success');
-        } else {
-          Swal.fire('Gagal', res.message, 'error');
-        }
-      } catch (err) {
-        Swal.fire('Kesalahan', err.message, 'error');
-      }
-    }
-
-    function openAjuanPjModal() { openModal('ajuanPjModal'); }
-    function openResetPasswordModal() { openModal('resetPasswordModal'); }
-
-    async function handleAjuanPjSubmit(e) {
-      e.preventDefault();
-      const checkedKelas = Array.from(document.querySelectorAll('input[name="ajuKelasItem"]:checked')).map(c => c.value);
-      if (checkedKelas.length === 0) {
-        Swal.fire('Pilih Kelas', 'Centang minimal satu jenjang kelas yang Anda ampu.', 'warning');
-        return;
-      }
-
-      const payload = {
-        nama_lengkap: document.getElementById('ajuNama').value.trim(),
-        madrasah: document.getElementById('ajuMadrasah').value.trim(),
-        no_wa: document.getElementById('ajuWa').value.trim(),
-        username_usulan: document.getElementById('ajuUsername').value.trim(),
-        password_usulan: document.getElementById('ajuPassword').value.trim(),
-        mapel_ajuan: document.getElementById('ajuMapel').value,
-        kelas_ajuan: checkedKelas.join(','),
-        alasan_pengalaman: document.getElementById('ajuAlasan').value.trim()
-      };
-
-      try {
-        const res = await callApi('submitAjuanPj', { payload });
-        if (res.status === 'success') {
-          closeModal('ajuanPjModal');
-          e.target.reset();
-          Swal.fire('Ajuan Terkirim', res.message, 'success');
-        } else {
-          Swal.fire('Gagal Mengirim Ajuan', res.message, 'error');
-        }
-      } catch (err) {
-        Swal.fire('Kesalahan', err.message, 'error');
-      }
-    }
-
-    async function handleResetPasswordSubmit(e) {
-      e.preventDefault();
-      const payload = {
-        username: document.getElementById('rstUsername').value.trim(),
-        no_wa: document.getElementById('rstWa').value.trim(),
-        madrasah: document.getElementById('rstMadrasah').value.trim(),
-        password_baru_usulan: document.getElementById('rstNewPwd').value.trim()
-      };
-
-      try {
-        const res = await callApi('requestResetPassword', { payload });
-        if (res.status === 'success') {
-          closeModal('resetPasswordModal');
-          e.target.reset();
-          Swal.fire('Reset Password Diproses', res.message, 'success');
-        } else {
-          Swal.fire('Gagal Reset Password', res.message, 'error');
-        }
-      } catch (err) {
-        Swal.fire('Kesalahan', err.message, 'error');
-      }
-    }
-
-    function renderAdminPanels() {
-      // 1. Render Daftar Users & Batasan
-      const usersBox = document.getElementById('adminUsersList');
-      usersBox.innerHTML = state.adminUsers.map(u => `
-        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between">
-              <span class="font-extrabold text-sm text-slate-900">${escapeHtml(u.nama_lengkap)}</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.status === 'Aktif' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${escapeHtml(u.status)}</span>
-            </div>
-            <div class="text-xs text-slate-500">@${escapeHtml(u.username)} • ${escapeHtml(u.madrasah)} • WA: ${escapeHtml(u.no_wa)}</div>
-            <div class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg inline-block mt-1">
-              ${escapeHtml(u.role)}: ${escapeHtml(u.mapel_ampu)} (Kelas ${escapeHtml(u.kelas_ampu)})
-            </div>
-          </div>
-          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/70">
-            <button onclick="openAdminUserModal('${escapeJs(u.id_user)}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">
-              Edit & Batasi Akses
-            </button>
-            ${u.id_user !== 'USR-001' ? `
-              <button onclick="adminDeleteUser('${escapeJs(u.id_user)}', '${escapeJs(u.nama_lengkap)}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100">
-                Hapus
-              </button>
-            ` : ''}
-          </div>
-        </div>
-      `).join('');
-
-      // 2. Render Ajuan PJ
-      const pendingAjuan = state.ajuanPjList.filter(a => a.status_ajuan === 'Menunggu');
-      const pendingReset = state.resetPwdList.filter(r => r.status_reset.includes('Menunggu'));
-      const totalPending = pendingAjuan.length + pendingReset.length;
-      const badge = document.getElementById('adminBadgeCount');
-      badge.textContent = totalPending;
-      badge.classList.toggle('hidden', totalPending === 0);
-
-      document.getElementById('adminAjuanList').innerHTML = state.ajuanPjList.length === 0
-        ? '<p class="text-xs text-slate-500">Belum ada ajuan PJ masuk.</p>'
-        : state.ajuanPjList.map(a => `
-          <div class="p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <strong class="text-sm text-slate-900">${escapeHtml(a.nama_lengkap)}</strong>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100">${escapeHtml(a.status_ajuan)}</span>
-              </div>
-              <div class="text-xs text-slate-600">${escapeHtml(a.madrasah)} • WA: ${escapeHtml(a.no_wa)} • Username: @${escapeHtml(a.username_usulan)}</div>
-              <div class="text-xs font-bold text-madrasah-700">Ajuan: ${escapeHtml(a.mapel_ajuan)} (Kelas ${escapeHtml(a.kelas_ajuan)})</div>
-              <p class="text-xs text-slate-500 italic">"${escapeHtml(a.alasan_pengalaman)}"</p>
-            </div>
-            ${a.status_ajuan === 'Menunggu' ? `
-              <div class="flex gap-2 shrink-0">
-                <button onclick="adminProcessAjuan('${escapeJs(a.id_ajuan)}', 'Disetujui')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Setujui & Buat Akun</button>
-                <button onclick="adminProcessAjuan('${escapeJs(a.id_ajuan)}', 'Ditolak')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Tolak</button>
-              </div>
-            ` : ''}
-          </div>
-        `).join('');
-
-      // 3. Render Reset Password
-      document.getElementById('adminResetList').innerHTML = state.resetPwdList.length === 0
-        ? '<p class="text-xs text-slate-500">Belum ada riwayat reset password.</p>'
-        : state.resetPwdList.map(r => `
-          <div class="p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-0.5">
-              <div class="text-xs sm:text-sm font-extrabold text-slate-900">@${escapeHtml(r.username)} • WA: ${escapeHtml(r.no_wa)}</div>
-              <div class="text-xs text-slate-600">Status: <strong>${escapeHtml(r.status_reset)}</strong> — ${escapeHtml(r.catatan_admin)}</div>
-            </div>
-            ${r.status_reset.includes('Menunggu') ? `
-              <div class="flex gap-2 shrink-0">
-                <button onclick="adminProcessReset('${escapeJs(r.id_reset)}', 'Disetujui')" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Setujui Sandi Baru</button>
-                <button onclick="adminProcessReset('${escapeJs(r.id_reset)}', 'Ditolak')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Tolak</button>
-              </div>
-            ` : ''}
-          </div>
-        `).join('');
-
-      // 4. Isi form Settings
-      document.getElementById('setNamaPortal').value = state.settings.nama_portal || '';
-      document.getElementById('setSubjudulPortal').value = state.settings.subjudul_portal || '';
-      document.getElementById('setLogoUrl').value = state.settings.logo_url || '';
-      document.getElementById('setTahunPelajaran').value = state.settings.tahun_pelajaran || '';
-      document.getElementById('setRegulasi').value = state.settings.regulasi_acuan || '';
-      document.getElementById('setModeReset').value = state.settings.mode_reset_password || 'OTOMATIS_WA';
-      document.getElementById('setWaAdmin').value = state.settings.wa_admin || '';
-    }
-
-    function openAdminUserModal(idUser = '') {
-      if (idUser) {
-        const u = state.adminUsers.find(x => x.id_user === idUser);
-        if (!u) return;
-        document.getElementById('adminUserModalTitle').textContent = `Edit Akun (${u.id_user})`;
-        document.getElementById('admUsrId').value = u.id_user;
-        document.getElementById('admUsrUsername').value = u.username;
-        document.getElementById('admUsrPassword').value = u.password;
-        document.getElementById('admUsrNama').value = u.nama_lengkap;
-        document.getElementById('admUsrMadrasah').value = u.madrasah;
-        document.getElementById('admUsrWa').value = u.no_wa;
-        document.getElementById('admUsrRole').value = u.role;
-        document.getElementById('admUsrStatus').value = u.status;
-        document.getElementById('admUsrMapel').value = u.mapel_ampu;
-        document.getElementById('admUsrKelas').value = u.kelas_ampu;
-      } else {
-        document.getElementById('adminUserModalTitle').textContent = 'Tambah Akun PJ / Koordinator Baru';
-        document.getElementById('admUsrId').value = '';
-        document.getElementById('admUsrUsername').value = '';
-        document.getElementById('admUsrPassword').value = '';
-        document.getElementById('admUsrNama').value = '';
-        document.getElementById('admUsrMadrasah').value = '';
-        document.getElementById('admUsrWa').value = '';
-        document.getElementById('admUsrRole').value = 'PJ';
-        document.getElementById('admUsrStatus').value = 'Aktif';
-        document.getElementById('admUsrMapel').value = '';
-        document.getElementById('admUsrKelas').value = '1,2';
-      }
-      openModal('adminUserModal');
-    }
-
-    async function handleAdminSaveUserSubmit(e) {
-      e.preventDefault();
-      const payload = {
-        id_user: document.getElementById('admUsrId').value,
-        username: document.getElementById('admUsrUsername').value.trim(),
-        password: document.getElementById('admUsrPassword').value.trim(),
-        nama_lengkap: document.getElementById('admUsrNama').value.trim(),
-        madrasah: document.getElementById('admUsrMadrasah').value.trim(),
-        no_wa: document.getElementById('admUsrWa').value.trim(),
-        role: document.getElementById('admUsrRole').value,
-        status: document.getElementById('admUsrStatus').value,
-        mapel_ampu: document.getElementById('admUsrMapel').value.trim(),
-        kelas_ampu: document.getElementById('admUsrKelas').value.trim()
-      };
-
-      try {
-        const res = await callApi('adminSaveUser', { token: state.token, payload });
-        if (res.status === 'success') {
-          closeModal('adminUserModal');
-          await fetchDashboardData();
-          Swal.fire('Berhasil', res.message, 'success');
-        } else {
-          Swal.fire('Gagal', res.message, 'error');
-        }
-      } catch (err) {
-        Swal.fire('Kesalahan', err.message, 'error');
-      }
-    }
-
-    async function adminDeleteUser(idUser, nama) {
-      const conf = await Swal.fire({
-        title: `Hapus Akun ${nama}?`,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#e11d48',
-        confirmButtonText: 'Hapus Akun'
-      });
-      if (!conf.isConfirmed) return;
-
-      const res = await callApi('adminDeleteUser', { token: state.token, id_user: idUser });
-      if (res.status === 'success') {
-        await fetchDashboardData();
-        Swal.fire('Terhapus', res.message, 'success');
-      }
-    }
-
-    async function adminProcessAjuan(idAjuan, keputusan) {
-      const res = await callApi('processAjuanPj', { token: state.token, id_ajuan: idAjuan, keputusan });
-      if (res.status === 'success') {
-        await fetchDashboardData();
-        Swal.fire('Diproses', res.message, 'success');
-      }
-    }
-
-    async function adminProcessReset(idReset, keputusan) {
-      const res = await callApi('processResetPassword', { token: state.token, id_reset: idReset, keputusan });
-      if (res.status === 'success') {
-        await fetchDashboardData();
-        Swal.fire('Diproses', res.message, 'success');
-      }
-    }
-
-    async function handleAdminSettingsSave(e) {
-      e.preventDefault();
-      const payload = {
-        nama_portal: document.getElementById('setNamaPortal').value.trim(),
-        subjudul_portal: document.getElementById('setSubjudulPortal').value.trim(),
-        logo_url: document.getElementById('setLogoUrl').value.trim(),
-        tahun_pelajaran: document.getElementById('setTahunPelajaran').value.trim(),
-        regulasi_acuan: document.getElementById('setRegulasi').value.trim(),
-        mode_reset_password: document.getElementById('setModeReset').value,
-        wa_admin: document.getElementById('setWaAdmin').value.trim()
-      };
-
-      const res = await callApi('adminUpdateSettings', { token: state.token, payload });
-      if (res.status === 'success') {
-        await fetchDashboardData();
-        Swal.fire('Tersimpan', res.message, 'success');
-      }
-    }
-
-    /* =========================================================================
-       7. UTILITAS UMUM
-       ========================================================================= */
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-    function togglePasswordField(inputId, iconId) {
-      const inp = document.getElementById(inputId);
-      const ico = document.getElementById(iconId);
-      if (inp.type === 'password') {
-        inp.type = 'text';
-        ico.className = 'fa-solid fa-eye-slash';
-      } else {
-        inp.type = 'password';
-        ico.className = 'fa-solid fa-eye';
-      }
-    }
-
-    function getFaseByKelasClient(k) {
-      const n = parseInt(k, 10);
-      if (n === 1 || n === 2) return 'Fase A';
-      if (n === 3 || n === 4) return 'Fase B';
-      if (n === 5 || n === 6) return 'Fase C';
-      return 'Fase A';
-    }
-
-    function getKelasRangeByFase(fase) {
-      if (fase === 'Fase A') return 'Kelas 1 dan Kelas 2';
-      if (fase === 'Fase B') return 'Kelas 3 dan Kelas 4';
-      if (fase === 'Fase C') return 'Kelas 5 dan Kelas 6';
-      return 'Kelas 1 – 6';
-    }
-
-    function splitAtpBullets(raw) {
-      if (!raw) return [];
-      return String(raw)
-        .split(/\s*\|\s*|\n+/)
-        .map(s => s.trim())
-        .filter(Boolean);
-    }
-
-    function normalizeWaClient(wa) {
-      let d = String(wa || '').replace(/[^0-9]/g, '');
-      if (!d) return '';
-      if (d.startsWith('0')) d = '62' + d.slice(1);
-      else if (d.startsWith('8')) d = '62' + d;
-      return d;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function escapeJs(str) {
-      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
-  </script>
-</body>
-</html>
