@@ -1466,13 +1466,26 @@ const ADMIN_WA_NUMBER = '6285895283075';
           applyPublicDataToState(JSON.parse(cachedRaw));
         } catch (e) {}
       }
+
+      if (showToast) showLoadingOverlay('Menyegarkan data terbaru...');
+
       try {
-        const res = await callApi('getPublicData', {}, state.cpAtpList.length === 0 ? 'Memuat katalog CP & ATP...' : '');
+        // Gunakan HTTP GET agar langsung dilayani oleh Edge Cache Cloudflare & Browser Cache
+        const getUrl = API_URL + (API_URL.includes('?') ? '&' : '?') + 'action=getPublicData';
+        const resHttp = await fetch(getUrl, { method: 'GET' });
+        const rawText = await resHttp.text();
+        const trimmed = rawText.trim();
+
+        if (trimmed.startsWith('<')) {
+          throw new Error('Respons server berupa HTML. Periksa Workers Routes Cloudflare atau Deployment Apps Script.');
+        }
+
+        const res = JSON.parse(trimmed);
         if (res.status === 'success') {
           localStorage.setItem(STORAGE_KEYS.PUBLIC_CACHE, JSON.stringify(res));
           applyPublicDataToState(res);
           if (showToast) {
-            Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Data terbaru dimuat', showConfirmButton: false, timer: 1800 });
+            Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Data terbaru dimuat', showConfirmButton: false, timer: 1600 });
           }
         }
       } catch (err) {
@@ -1480,9 +1493,10 @@ const ADMIN_WA_NUMBER = '6285895283075';
         if (state.cpAtpList.length === 0) {
           Swal.fire('Perhatian Koneksi API', err.message, 'warning');
         }
+      } finally {
+        if (showToast) hideLoadingOverlay();
       }
     }
-
     function applyPublicDataToState(data) {
       if (data.settings) {
         state.settings = Object.assign(state.settings, data.settings);
