@@ -1152,9 +1152,9 @@
     /**
      * GANTI URL DI BAWAH INI DENGAN URL WEB APP (/exec) DARI TAHAP 2 (Code.gs)
      */
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwsXhx58FP8FAUmpKYZoRu8HKOV_IvFaKgTWy2iqi1NQaq_BtQJLY5bBlJzvCDLiQh9mw/exec';
+   const API_URL = 'https://kkgmisurabaya10.com/siapterbitbuku/api';
     const OFFICIAL_LOGO = 'https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc';
-
+    
     const DAFTAR_12_MAPEL = [
       'Matematika',
       'Bahasa Indonesia',
@@ -1387,7 +1387,7 @@
        2. KOMUNIKASI API DENGAN GOOGLE APPS SCRIPT (Code.gs)
        ========================================================================= */
     async function callApi(action, payloadObj = {}) {
-      if (!API_URL || API_URL.includes('https://script.google.com/macros/s/AKfycbwsXhx58FP8FAUmpKYZoRu8HKOV_IvFaKgTWy2iqi1NQaq_BtQJLY5bBlJzvCDLiQh9mw/exec')) {
+      if (!API_URL || API_URL.includes('GANTI_DENGAN_URL')) {
         throw new Error('URL Web App Apps Script (API_URL) belum diisi di dalam file index.html.');
       }
       const res = await fetch(API_URL, {
