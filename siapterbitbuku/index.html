@@ -1145,3 +1145,1481 @@
       </form>
     </div>
   </div>
+<!-- =======================================================================
+       SCRIPT UTAMA (SPA ENGINE + KOMPRESI FOTO + RUJUKAN 6 EXCEL + PRINT PDF)
+       ======================================================================= -->
+  <script>
+    /**
+     * GANTI URL DI BAWAH INI DENGAN URL WEB APP (/exec) DARI TAHAP 2 (Code.gs)
+     */
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwsXhx58FP8FAUmpKYZoRu8HKOV_IvFaKgTWy2iqi1NQaq_BtQJLY5bBlJzvCDLiQh9mw/exec';
+    const OFFICIAL_LOGO = 'https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc';
+
+    const DAFTAR_12_MAPEL = [
+      'Matematika',
+      'Bahasa Indonesia',
+      'PKn',
+      'IPAS',
+      'PJOK',
+      'Bahasa Jawa',
+      'Bahasa Inggris',
+      'Bahasa Arab',
+      'SKI',
+      "Al-Qur'an Hadis",
+      'Akidah Akhlak',
+      'Fikih'
+    ];
+
+    // Saran Elemen Pembelajaran sesuai 6 File Excel Distribusi Materi 2027
+    const ELEMEN_PER_MAPEL = {
+      'Matematika': ['Bilangan', 'Aljabar', 'Pengukuran', 'Geometri', 'Analisis Data dan Peluang'],
+      'Bahasa Indonesia': ['Menyimak', 'Membaca', 'Berbicara', 'Menulis'],
+      'Bahasa Arab': ['Menyimak', 'Membaca', 'Berbicara', 'Menulis'],
+      'Bahasa Inggris': ['Menyimak', 'Membaca', 'Berbicara', 'Menulis'],
+      'Bahasa Jawa': ['Menyimak', 'Membaca', 'Berbicara', 'Menulis'],
+      'PKn': ['Pancasila', 'UUD NRI Tahun 1945', 'Bhinneka Tunggal Ika', 'NKRI'],
+      'IPAS': ['Pemahaman IPAS', 'Keterampilan Proses'],
+      'PJOK': ['Terampil Bergerak', 'Belajar Melalui Gerak', 'Bergaya Hidup Aktif', 'Memilih Hidup yang Menyehatkan'],
+      'Akidah Akhlak': ['Akidah', 'Akhlak', 'Adab', 'Kisah Keteladanan'],
+      'Fikih': ['Ibadah', 'Muamalah'],
+      "Al-Qur'an Hadis": ['Tajwid', 'Quran', 'Hadis'],
+      'SKI': ['Periode Rasulullah saw.', 'Periode Khulafaurasyidin', 'Periode Islam di Nusantara']
+    };
+
+    const STORAGE_KEYS = {
+      TOKEN: 'kkgmi10_auth_token',
+      USER: 'kkgmi10_auth_user',
+      VIEW_STATE: 'kkgmi10_active_view',
+      PUBLIC_CACHE: 'kkgmi10_public_cache_v2'
+    };
+
+    const state = {
+      settings: {
+        nama_portal: 'Portal CP & ATP Buku Ajar KKGMI Surabaya 10',
+        subjudul_portal: 'Wadah Kolaborasi Penyusunan Capaian Pembelajaran, Alur Tujuan Pembelajaran & Distribusi Materi Buku Ajar MI (Kelas 1–6)',
+        logo_url: OFFICIAL_LOGO,
+        tahun_pelajaran: '2027/2028',
+        regulasi_acuan: 'KMA Nomor 450 Tahun 2024',
+        wa_admin: '6285895283075',
+        mode_reset_password: 'OTOMATIS_WA'
+      },
+      cpAtpList: [],
+      pjList: [],
+      adminUsers: [],
+      ajuanPjList: [],
+      resetPwdList: [],
+      currentUser: null,
+      token: null,
+      pdfFilterMode: 'FASE',
+      pendingCompressedPhoto: null
+    };
+
+    /* =========================================================================
+       1. INISIALISASI, LOGO FALLBACK, & NAVIGASI VIEW (RELOAD / LOGOUT)
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      populateStaticSelects();
+      restoreSessionAndView();
+      loadPublicData(false);
+    });
+
+    function handleLogoFallback(imgEl) {
+      const svgFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<rect width="100" height="100" rx="22" fill="#059669"/>' +
+        '<polygon points="50,12 85,32 85,68 50,88 15,68 15,32" fill="none" stroke="#fbbf24" stroke-width="5"/>' +
+        '<text x="50" y="52" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#ffffff" text-anchor="middle">KKGMI</text>' +
+        '<text x="50" y="72" font-family="Arial,sans-serif" font-weight="bold" font-size="16" fill="#fde68a" text-anchor="middle">SBY 10</text>' +
+        '</svg>'
+      );
+      imgEl.onerror = null;
+      imgEl.src = svgFallback;
+    }
+
+    function applyBrandLogos(url) {
+      const logo = url || OFFICIAL_LOGO;
+      ['navLogoImg', 'heroCardLogo', 'loginLogoImg', 'footerLogoImg'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = logo;
+      });
+    }
+
+    function restoreSessionAndView() {
+      const savedToken = localStorage.getItem(STORAGE_KEYS.TOKEN);
+      const savedUserRaw = localStorage.getItem(STORAGE_KEYS.USER);
+      const savedView = sessionStorage.getItem(STORAGE_KEYS.VIEW_STATE);
+      const hash = window.location.hash;
+
+      if (savedToken && savedUserRaw) {
+        try {
+          state.token = savedToken;
+          state.currentUser = JSON.parse(savedUserRaw);
+          updateAuthHeaderUI();
+          if (hash === '#dashboard' || savedView === 'dashboard') {
+            showView('dashboard');
+            fetchDashboardData();
+            return;
+          }
+        } catch (e) {
+          clearAuthStorage();
+        }
+      }
+
+      // Saat reload di halaman Login, tetap bertahan di halaman Login
+      if (!state.currentUser && (savedView === 'login' || hash === '#login')) {
+        showView('login');
+      } else {
+        showView('landing');
+      }
+      updateAuthHeaderUI();
+    }
+
+    function showView(viewName) {
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.add('hidden');
+
+      if (viewName === 'login') {
+        document.getElementById('loginView').classList.remove('hidden');
+        sessionStorage.setItem(STORAGE_KEYS.VIEW_STATE, 'login');
+        if (window.location.hash !== '#login') history.replaceState(null, '', '#login');
+      } else if (viewName === 'dashboard' && state.currentUser) {
+        document.getElementById('dashboardView').classList.remove('hidden');
+        sessionStorage.setItem(STORAGE_KEYS.VIEW_STATE, 'dashboard');
+        if (window.location.hash !== '#dashboard') history.replaceState(null, '', '#dashboard');
+      } else {
+        document.getElementById('landingView').classList.remove('hidden');
+        sessionStorage.setItem(STORAGE_KEYS.VIEW_STATE, 'landing');
+        if (window.location.hash === '#login' || window.location.hash === '#dashboard') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    }
+
+    function navigateToLanding(e) {
+      if (e) e.preventDefault();
+      showView('landing');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateToLogin() {
+      if (state.currentUser) {
+        navigateToDashboard();
+        return;
+      }
+      showView('login');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateToDashboard() {
+      if (!state.currentUser) {
+        navigateToLogin();
+        return;
+      }
+      showView('dashboard');
+      fetchDashboardData();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleLogout() {
+      clearAuthStorage();
+      updateAuthHeaderUI();
+      // Saat Logout langsung kembali ke Landing Page
+      showView('landing');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: 'info',
+        title: 'Anda telah keluar. Kembali ke Landing Page.',
+        showConfirmButton: false,
+        timer: 2500
+      });
+    }
+
+    function clearAuthStorage() {
+      state.token = null;
+      state.currentUser = null;
+      state.pendingCompressedPhoto = null;
+      localStorage.removeItem(STORAGE_KEYS.TOKEN);
+      localStorage.removeItem(STORAGE_KEYS.USER);
+      sessionStorage.removeItem(STORAGE_KEYS.VIEW_STATE);
+    }
+
+    function updateAuthHeaderUI() {
+      const desktopBox = document.getElementById('desktopAuthButtons');
+      const mobileBox = document.getElementById('mobileAuthButtons');
+
+      if (state.currentUser) {
+        const firstName = escapeHtml(state.currentUser.nama_lengkap.split(',')[0]);
+        desktopBox.innerHTML =
+          `<button type="button" onclick="navigateToDashboard()" class="px-4 py-2 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">` +
+          `<i class="fa-solid fa-gauge-high"></i> Ruang ${firstName}</button>` +
+          `<button type="button" onclick="handleLogout()" title="Logout" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-bold border border-rose-200 transition">` +
+          `<i class="fa-solid fa-right-from-bracket"></i></button>`;
+
+        mobileBox.innerHTML =
+          `<button type="button" onclick="navigateToDashboard(); toggleMobileDrawer(false);" class="w-full py-3 px-4 rounded-xl bg-madrasah-600 text-white font-extrabold text-sm flex items-center justify-center gap-2">` +
+          `<i class="fa-solid fa-gauge-high"></i> Buka Ruang Kerja (${firstName})</button>` +
+          `<button type="button" onclick="handleLogout(); toggleMobileDrawer(false);" class="w-full py-3 px-4 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm border border-rose-200 flex items-center justify-center gap-2">` +
+          `<i class="fa-solid fa-right-from-bracket"></i> Logout & Kembali ke Landing Page</button>`;
+      } else {
+        desktopBox.innerHTML =
+          `<button type="button" onclick="navigateToLogin()" class="px-4 py-2 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white text-sm font-extrabold shadow-sm transition flex items-center gap-2">` +
+          `<i class="fa-solid fa-right-to-bracket"></i> Login PJ / Admin</button>`;
+
+        mobileBox.innerHTML =
+          `<button type="button" onclick="navigateToLogin(); toggleMobileDrawer(false);" class="w-full py-3 px-4 rounded-xl bg-madrasah-600 text-white font-extrabold text-sm flex items-center justify-center gap-2">` +
+          `<i class="fa-solid fa-right-to-bracket"></i> Masuk ke Form Login PJ / Admin</button>`;
+      }
+    }
+
+    function toggleMobileDrawer(forceState) {
+      const drawer = document.getElementById('mobileDrawer');
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    /* =========================================================================
+       2. KOMUNIKASI API DENGAN GOOGLE APPS SCRIPT (Code.gs)
+       ========================================================================= */
+    async function callApi(action, payloadObj = {}) {
+      if (!API_URL || API_URL.includes('https://script.google.com/macros/s/AKfycbwsXhx58FP8FAUmpKYZoRu8HKOV_IvFaKgTWy2iqi1NQaq_BtQJLY5bBlJzvCDLiQh9mw/exec')) {
+        throw new Error('URL Web App Apps Script (API_URL) belum diisi di dalam file index.html.');
+      }
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action: action }, payloadObj))
+      });
+      const data = await res.json();
+      if (data.code === 'UNAUTHORIZED') {
+        handleLogout();
+        throw new Error(data.message || 'Sesi berakhir. Silakan login kembali.');
+      }
+      return data;
+    }
+
+    async function loadPublicData(showToast = false) {
+      const cachedRaw = localStorage.getItem(STORAGE_KEYS.PUBLIC_CACHE);
+      if (cachedRaw && state.cpAtpList.length === 0) {
+        try {
+          applyPublicDataToState(JSON.parse(cachedRaw));
+        } catch (e) {}
+      }
+      try {
+        const res = await callApi('getPublicData');
+        if (res.status === 'success') {
+          localStorage.setItem(STORAGE_KEYS.PUBLIC_CACHE, JSON.stringify(res));
+          applyPublicDataToState(res);
+          if (showToast) {
+            Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Data terbaru dimuat', showConfirmButton: false, timer: 1800 });
+          }
+        }
+      } catch (err) {
+        document.getElementById('publicLoadingState').classList.add('hidden');
+        if (state.cpAtpList.length === 0) {
+          Swal.fire('Perhatian Koneksi API', err.message, 'warning');
+        }
+      }
+    }
+
+    function applyPublicDataToState(data) {
+      if (data.settings) {
+        state.settings = Object.assign(state.settings, data.settings);
+        document.getElementById('heroTitle').innerHTML = escapeHtml(state.settings.nama_portal).replace('KKGMI Surabaya 10', '<span class="text-amber-300">KKGMI Surabaya 10</span>');
+        document.getElementById('heroSubtitle').textContent = state.settings.subjudul_portal;
+        const tp = state.settings.tahun_pelajaran || '2027/2028';
+        document.getElementById('heroTahunPelajaran').textContent = tp;
+        document.getElementById('navTahunBadge').textContent = tp;
+        applyBrandLogos(state.settings.logo_url || OFFICIAL_LOGO);
+      }
+      state.cpAtpList = Array.isArray(data.cp_atp) ? data.cp_atp : [];
+      state.pjList = Array.isArray(data.pj_list) ? data.pj_list : [];
+      updateHeroStats();
+      renderMapelPills();
+      renderPublicCatalog();
+      renderPublicPjDirectory();
+      updatePdfPreviewCount();
+      if (state.currentUser) renderDashboardCpAtp();
+    }
+
+    /* =========================================================================
+       3. KATALOG PUBLIK, FILTER SEMESTER, & KOMENTAR WHATSAPP PENULIS
+       ========================================================================= */
+    function populateStaticSelects() {
+      ['filterMapel', 'dashFilterMapel', 'pdfSelectMapel', 'formCpMapel', 'ajuMapel'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const keepFirst = ['filterMapel', 'dashFilterMapel', 'pdfSelectMapel'].includes(id);
+        const firstOpt = keepFirst ? el.innerHTML : '';
+        el.innerHTML = firstOpt + DAFTAR_12_MAPEL.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      });
+
+      const ajuKelasBox = document.getElementById('ajuKelasCheckboxes');
+      if (ajuKelasBox) {
+        ajuKelasBox.innerHTML = [1, 2, 3, 4, 5, 6].map(k =>
+          `<label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer hover:bg-emerald-50 text-xs font-bold">` +
+          `<input type="checkbox" name="ajuKelasItem" value="${k}" class="accent-emerald-600" /><span>Kls ${k}</span></label>`
+        ).join('');
+      }
+    }
+
+    function updateHeroStats() {
+      document.getElementById('statTotalCp').textContent = state.cpAtpList.length;
+      document.getElementById('statFaseA').textContent = state.cpAtpList.filter(i => i.fase === 'Fase A').length;
+      document.getElementById('statFaseB').textContent = state.cpAtpList.filter(i => i.fase === 'Fase B').length;
+      document.getElementById('statFaseC').textContent = state.cpAtpList.filter(i => i.fase === 'Fase C').length;
+    }
+
+    function renderMapelPills() {
+      const currentMapel = document.getElementById('filterMapel').value;
+      const box = document.getElementById('mapelPillsContainer');
+      const allCls = currentMapel === 'ALL'
+        ? 'bg-madrasah-600 text-white border-madrasah-600'
+        : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-emerald-50';
+      let html = `<button type="button" onclick="selectQuickMapel('ALL')" class="px-3 py-1.5 rounded-full text-xs font-bold border shrink-0 transition ${allCls}">Semua Mapel</button>`;
+
+      DAFTAR_12_MAPEL.forEach(m => {
+        const active = currentMapel === m;
+        const cls = active
+          ? 'bg-madrasah-600 text-white border-madrasah-600 shadow-sm'
+          : 'bg-white text-slate-700 border-slate-200 hover:border-madrasah-400 hover:bg-emerald-50';
+        html += `<button type="button" onclick="selectQuickMapel('${escapeJs(m)}')" class="px-3 py-1.5 rounded-full text-xs font-bold border shrink-0 transition ${cls}">${escapeHtml(m)}</button>`;
+      });
+      box.innerHTML = html;
+    }
+
+    function selectQuickMapel(mapel) {
+      document.getElementById('filterMapel').value = mapel;
+      renderMapelPills();
+      renderPublicCatalog();
+    }
+
+    function quickFilterFase(fase) {
+      document.getElementById('filterFase').value = fase;
+      document.getElementById('filterKelas').value = 'ALL';
+      renderPublicCatalog();
+      document.getElementById('katalogCpAtp').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function onFilterFaseChange() {
+      const fase = document.getElementById('filterFase').value;
+      const kelasEl = document.getElementById('filterKelas');
+      if (fase === 'Fase A' && !['ALL', '1', '2'].includes(kelasEl.value)) kelasEl.value = 'ALL';
+      if (fase === 'Fase B' && !['ALL', '3', '4'].includes(kelasEl.value)) kelasEl.value = 'ALL';
+      if (fase === 'Fase C' && !['ALL', '5', '6'].includes(kelasEl.value)) kelasEl.value = 'ALL';
+      renderPublicCatalog();
+    }
+
+    function resetPublicFilters() {
+      document.getElementById('filterFase').value = 'ALL';
+      document.getElementById('filterKelas').value = 'ALL';
+      document.getElementById('filterSemester').value = 'ALL';
+      document.getElementById('filterMapel').value = 'ALL';
+      document.getElementById('filterSearch').value = '';
+      renderMapelPills();
+      renderPublicCatalog();
+    }
+
+    function getFilteredCpAtp(faseVal, kelasVal, semVal, mapelVal, searchVal) {
+      const q = (searchVal || '').toLowerCase().trim();
+      return state.cpAtpList.filter(item => {
+        if (faseVal !== 'ALL' && item.fase !== faseVal) return false;
+        if (kelasVal !== 'ALL' && String(item.kelas) !== String(kelasVal)) return false;
+        if (semVal !== 'ALL' && String(item.semester || 'Ganjil').toLowerCase() !== semVal.toLowerCase()) return false;
+        if (mapelVal !== 'ALL' && item.mapel !== mapelVal) return false;
+        if (q) {
+          const hay = `${item.mapel} ${item.elemen} ${item.materi_pokok} ${item.bab_buku} ${item.capaian_pembelajaran} ${item.alur_tujuan_pembelajaran} ${item.nama_penulis} ${item.madrasah_penulis}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => Number(a.kelas) - Number(b.kelas) || a.mapel.localeCompare(b.mapel));
+    }
+
+    function renderPublicCatalog() {
+      document.getElementById('publicLoadingState').classList.add('hidden');
+      const items = getFilteredCpAtp(
+        document.getElementById('filterFase').value,
+        document.getElementById('filterKelas').value,
+        document.getElementById('filterSemester').value,
+        document.getElementById('filterMapel').value,
+        document.getElementById('filterSearch').value
+      );
+
+      renderMapelPills();
+      document.getElementById('filteredCountText').textContent = items.length;
+      const gridEl = document.getElementById('publicCatalogGrid');
+      const emptyEl = document.getElementById('publicEmptyState');
+
+      if (items.length === 0) {
+        gridEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+
+      gridEl.innerHTML = items.map(item => {
+        const atpLines = splitAtpBullets(item.alur_tujuan_pembelajaran);
+        const waLink = buildWhatsappCommentUrl(item);
+        const sem = item.semester || 'Ganjil';
+        const semBadge = sem === 'Genap'
+          ? '<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-purple-100 text-purple-800">Sem. Genap</span>'
+          : '<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-teal-100 text-teal-800">Sem. Ganjil</span>';
+        const statusBadge = item.status_validasi === 'Tervalidasi'
+          ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-madrasah-800"><i class="fa-solid fa-circle-check mr-1"></i>Tervalidasi</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-clock mr-1"></i>' + escapeHtml(item.status_validasi) + '</span>';
+        const faseColor = item.fase === 'Fase A'
+          ? 'bg-emerald-600 text-white'
+          : (item.fase === 'Fase B' ? 'bg-sky-600 text-white' : 'bg-amber-500 text-slate-950');
+
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm card-hover flex flex-col justify-between space-y-4">
+            <div class="space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${faseColor}">${escapeHtml(item.fase)} • Kls ${escapeHtml(item.kelas)}</span>
+                  ${semBadge}
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-800">${escapeHtml(item.mapel)}</span>
+                  ${item.alokasi_jp ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200">${escapeHtml(item.alokasi_jp)}</span>` : ''}
+                </div>
+                ${statusBadge}
+              </div>
+
+              <div>
+                <div class="text-xs font-bold text-madrasah-700">
+                  Elemen: ${escapeHtml(item.elemen)} ${item.materi_pokok ? `• <span class="text-slate-600">Materi: ${escapeHtml(item.materi_pokok)}</span>` : ''}
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${escapeHtml(item.bab_buku || 'Rencana Bab Buku Ajar')}</h3>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                <div class="text-[11px] font-extrabold uppercase text-madrasah-800 mb-1"><i class="fa-solid fa-bullseye mr-1"></i> Capaian Pembelajaran (CP)</div>
+                <p class="text-xs sm:text-sm text-slate-800 arabic-support leading-relaxed">${escapeHtml(item.capaian_pembelajaran)}</p>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-extrabold uppercase text-slate-600 mb-1.5"><i class="fa-solid fa-list-ol mr-1 text-sky-600"></i> Alur Tujuan Pembelajaran (ATP)</div>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 arabic-support">
+                  ${atpLines.map(line => `
+                    <li class="flex items-start gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                      <i class="fa-solid fa-check text-madrasah-600 text-xs mt-1 shrink-0"></i>
+                      <span>${escapeHtml(line)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              ${item.nilai_p5_ppra ? `<div class="text-[11px] text-slate-600"><span class="font-bold text-amber-700"><i class="fa-solid fa-seedling mr-1"></i>P5-PPRA:</span> ${escapeHtml(item.nilai_p5_ppra)}</div>` : ''}
+            </div>
+
+            <div class="pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-900 truncate"><i class="fa-solid fa-pen-nib text-madrasah-600 mr-1"></i> ${escapeHtml(item.nama_penulis)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.madrasah_penulis)}</div>
+              </div>
+              <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-2 shrink-0">
+                <i class="fa-brands fa-whatsapp text-base"></i> Komentar ke Penulis
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function buildWhatsappCommentUrl(item) {
+      const wa = normalizeWaClient(item.wa_penulis) || normalizeWaClient(state.settings.wa_admin);
+      const pesan = [
+        `Assalamu'alaikum Wr. Wb. Bapak/Ibu *${item.nama_penulis}* (${item.madrasah_penulis}).`,
+        ``,
+        `Saya menelaah rujukan *CP & ATP Buku Ajar KKGMI Surabaya 10* pada:`,
+        `• *Mapel:* ${item.mapel}`,
+        `• *Kelas / Fase:* Kelas ${item.kelas} (${item.fase}) — Semester ${item.semester || 'Ganjil'}`,
+        `• *Elemen / Materi:* ${item.elemen} (${item.materi_pokok || '-'})`,
+        `• *Rencana Bab:* ${item.bab_buku}`,
+        ``,
+        `Izin memberikan masukan/komentar sebagai bahan pertimbangan buku ajar dari madrasah kami:`
+      ].join('\n');
+      return `https://wa.me/${wa}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    function renderPublicPjDirectory() {
+      const box = document.getElementById('publicPjGrid');
+      const pjOnly = state.pjList.filter(p => p.role !== 'Admin');
+      if (pjOnly.length === 0) {
+        box.innerHTML = '<p class="text-xs text-slate-500 col-span-full">Daftar koordinator mapel akan tampil otomatis saat data dimuat.</p>';
+        return;
+      }
+      box.innerHTML = pjOnly.map(pj => {
+        const wa = normalizeWaClient(pj.no_wa);
+        const msg = `Assalamu'alaikum Bapak/Ibu ${pj.nama_lengkap}, Koordinator Mapel ${pj.mapel_ampu} (Kelas ${pj.kelas_ampu}) KKGMI Surabaya 10. Izin berdiskusi mengenai penyusunan CP & ATP Buku Ajar.`;
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${escapeHtml(pj.foto_url || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(pj.nama_lengkap))}" alt="${escapeHtml(pj.nama_lengkap)}" class="w-11 h-11 rounded-xl object-cover border border-emerald-200 shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${escapeHtml(pj.nama_lengkap)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(pj.madrasah)}</div>
+                <div class="text-[11px] font-bold text-madrasah-700 mt-0.5 truncate">${escapeHtml(pj.mapel_ampu)} • Kls ${escapeHtml(pj.kelas_ampu)}</div>
+              </div>
+            </div>
+            ${wa ? `<a href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" title="Hubungi via WhatsApp" class="w-9 h-9 rounded-xl bg-emerald-100 hover:bg-emerald-600 text-emerald-700 hover:text-white flex items-center justify-center transition shrink-0"><i class="fa-brands fa-whatsapp text-base"></i></a>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       4. CETAK FILE PDF RESMI PER FASE ATAU JENJANG KELAS (+ WORD .DOC)
+       ========================================================================= */
+    function openPrintPdfModal() {
+      const activeFase = document.getElementById('filterFase').value;
+      const activeKelas = document.getElementById('filterKelas').value;
+      const activeSem = document.getElementById('filterSemester').value;
+      const activeMapel = document.getElementById('filterMapel').value;
+
+      if (activeKelas !== 'ALL') {
+        setPdfFilterMode('KELAS');
+        document.getElementById('pdfSelectKelas').value = activeKelas;
+      } else {
+        setPdfFilterMode('FASE');
+        document.getElementById('pdfSelectFase').value = activeFase;
+      }
+      document.getElementById('pdfSelectSemester').value = activeSem;
+      document.getElementById('pdfSelectMapel').value = activeMapel;
+
+      updatePdfPreviewCount();
+      openModal('printPdfModal');
+    }
+
+    function setPdfFilterMode(mode) {
+      state.pdfFilterMode = mode;
+      const faseBtn = document.getElementById('pdfModeFaseBtn');
+      const kelasBtn = document.getElementById('pdfModeKelasBtn');
+      const faseBox = document.getElementById('pdfFaseSelectBox');
+      const kelasBox = document.getElementById('pdfKelasSelectBox');
+
+      if (mode === 'FASE') {
+        faseBtn.className = 'p-3 rounded-2xl border-2 border-madrasah-600 bg-emerald-50 text-madrasah-900 text-xs font-extrabold text-left';
+        kelasBtn.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 text-xs font-extrabold text-left';
+        faseBox.classList.remove('hidden');
+        kelasBox.classList.add('hidden');
+      } else {
+        kelasBtn.className = 'p-3 rounded-2xl border-2 border-sky-600 bg-sky-50 text-sky-900 text-xs font-extrabold text-left';
+        faseBtn.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 text-xs font-extrabold text-left';
+        kelasBox.classList.remove('hidden');
+        faseBox.classList.add('hidden');
+      }
+      updatePdfPreviewCount();
+    }
+
+    function getItemsForPdfExport() {
+      const semVal = document.getElementById('pdfSelectSemester').value;
+      const mapelVal = document.getElementById('pdfSelectMapel').value;
+      const statusVal = document.getElementById('pdfSelectStatus').value;
+
+      let faseVal = 'ALL';
+      let kelasVal = 'ALL';
+      let labelScope = '';
+
+      if (state.pdfFilterMode === 'FASE') {
+        faseVal = document.getElementById('pdfSelectFase').value;
+        labelScope = faseVal === 'ALL'
+          ? 'SEMUA FASE (FASE A, FASE B, DAN FASE C)'
+          : `${faseVal.toUpperCase()} (${getKelasRangeByFase(faseVal)})`;
+      } else {
+        kelasVal = document.getElementById('pdfSelectKelas').value;
+        labelScope = `JENJANG KELAS ${kelasVal} (${getFaseByKelasClient(kelasVal).toUpperCase()})`;
+      }
+
+      const items = state.cpAtpList.filter(item => {
+        if (faseVal !== 'ALL' && item.fase !== faseVal) return false;
+        if (kelasVal !== 'ALL' && String(item.kelas) !== String(kelasVal)) return false;
+        if (semVal !== 'ALL' && String(item.semester || 'Ganjil').toLowerCase() !== semVal.toLowerCase()) return false;
+        if (mapelVal !== 'ALL' && item.mapel !== mapelVal) return false;
+        if (statusVal !== 'ALL' && item.status_validasi !== statusVal) return false;
+        return true;
+      }).sort((a, b) => Number(a.kelas) - Number(b.kelas) || a.mapel.localeCompare(b.mapel));
+
+      return { items, labelScope, semVal, mapelVal };
+    }
+
+    function updatePdfPreviewCount() {
+      document.getElementById('pdfMatchCount').textContent = getItemsForPdfExport().items.length;
+    }
+
+    function buildOfficialDocumentHtml(items, labelScope, semVal, mapelVal) {
+      const tanggalCetak = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const logoUrl = state.settings.logo_url || OFFICIAL_LOGO;
+      const tahunPelajaran = state.settings.tahun_pelajaran || '2027/2028';
+      const regulasi = state.settings.regulasi_acuan || 'KMA Nomor 450 Tahun 2024';
+
+      const rowsHtml = items.map((item, idx) => {
+        const atpItems = splitAtpBullets(item.alur_tujuan_pembelajaran)
+          .map(line => `<div style="margin-bottom:3px;">• ${escapeHtml(line)}</div>`)
+          .join('');
+
+        return `
+          <tr>
+            <td style="text-align:center; width:28px;">${idx + 1}</td>
+            <td style="width:92px;">
+              <strong>Kelas ${escapeHtml(item.kelas)}</strong> (${escapeHtml(item.fase)})<br/>
+              <span style="color:#047857; font-weight:bold;">Sem. ${escapeHtml(item.semester || 'Ganjil')}</span><br/>
+              <span style="font-size:8pt; color:#334155;">${escapeHtml(item.alokasi_jp || '-')}</span>
+            </td>
+            <td style="width:135px;">
+              <strong>${escapeHtml(item.mapel)}</strong><br/>
+              <span style="font-size:8pt; color:#065f46;">Elemen: ${escapeHtml(item.elemen)}</span><br/>
+              ${item.materi_pokok ? `<span style="font-size:8pt; color:#334155;">Materi: ${escapeHtml(item.materi_pokok)}</span>` : ''}
+            </td>
+            <td style="width:27%; font-family:'Plus Jakarta Sans','Amiri',serif;">${escapeHtml(item.capaian_pembelajaran)}</td>
+            <td style="font-family:'Plus Jakarta Sans','Amiri',serif;">
+              <div style="font-weight:bold; color:#064e3b; margin-bottom:4px;">${escapeHtml(item.bab_buku || '')}</div>
+              ${atpItems}
+              ${item.nilai_p5_ppra ? `<div style="margin-top:4px; font-size:8pt; color:#92400e;"><em>P5-PPRA: ${escapeHtml(item.nilai_p5_ppra)}</em></div>` : ''}
+            </td>
+            <td style="width:125px; font-size:8pt;">
+              <strong>${escapeHtml(item.nama_penulis)}</strong><br/>
+              <span>${escapeHtml(item.madrasah_penulis)}</span><br/>
+              <span style="color:#047857; font-weight:bold;">[${escapeHtml(item.status_validasi)}]</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif; color:#0f172a;">
+          <table style="width:100%; border-bottom:3px double #064e3b; padding-bottom:8px; margin-bottom:10px;">
+            <tr>
+              <td style="width:70px; text-align:center; vertical-align:middle;">
+                <img src="${escapeHtml(logoUrl)}" style="width:58px; height:58px; object-fit:contain;" />
+              </td>
+              <td style="text-align:center; vertical-align:middle;">
+                <div style="font-size:13pt; font-weight:800; color:#064e3b;">KELOMPOK KERJA GURU MADRASAH IBTIDAIYAH (KKGMI) SURABAYA 10</div>
+                <div style="font-size:10.5pt; font-weight:700; color:#0f172a; margin-top:2px;">DOKUMEN RUJUKAN CP, ATP & DISTRIBUSI MATERI BUKU AJAR MI</div>
+                <div style="font-size:8.5pt; color:#475569; margin-top:2px;">Acuan: ${escapeHtml(regulasi)} • Tahun Pelajaran ${escapeHtml(tahunPelajaran)} • kkgmisurabaya10.com</div>
+              </td>
+              <td style="width:70px;"></td>
+            </tr>
+          </table>
+
+          <table style="width:100%; font-size:8.5pt; margin-bottom:8px; background:#f8fafc; border:1px solid #cbd5e1;">
+            <tr>
+              <td style="padding:5px 8px;"><strong>Cakupan:</strong> ${escapeHtml(labelScope)}</td>
+              <td style="padding:5px 8px;"><strong>Semester:</strong> ${semVal === 'ALL' ? 'Ganjil & Genap' : escapeHtml(semVal)}</td>
+              <td style="padding:5px 8px;"><strong>Mapel:</strong> ${mapelVal === 'ALL' ? 'Semua Mapel (12 Mapel)' : escapeHtml(mapelVal)}</td>
+              <td style="padding:5px 8px; text-align:right;"><strong>Cetak:</strong> ${escapeHtml(tanggalCetak)}</td>
+            </tr>
+          </table>
+
+          <table class="print-table" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr style="background:#ecfdf5; color:#064e3b;">
+                <th>No</th>
+                <th>Kelas / Semester</th>
+                <th>Mapel, Elemen & Materi</th>
+                <th>Capaian Pembelajaran (CP)</th>
+                <th>Rencana Bab & Alur Tujuan Pembelajaran (ATP)</th>
+                <th>Penulis & Status</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+
+          <table class="print-signature" style="width:100%; margin-top:22px; font-size:9pt;">
+            <tr>
+              <td style="width:50%; text-align:center; vertical-align:top;">
+                <div>Mengetahui,</div>
+                <div style="font-weight:bold;">Ketua KKGMI Surabaya 10</div>
+                <div style="height:54px;"></div>
+                <div style="font-weight:bold; text-decoration:underline;">Wolyono, S.Pd.</div>
+              </td>
+              <td style="width:50%; text-align:center; vertical-align:top;">
+                <div>Surabaya, ${escapeHtml(tanggalCetak)}</div>
+                <div style="font-weight:bold;">Koordinator Tim Penyusun Buku Ajar</div>
+                <div style="height:54px;"></div>
+                <div style="font-weight:bold; text-decoration:underline;">Tim Pengembang Kurikulum KKGMI 10</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function executePrintPdf() {
+      const { items, labelScope, semVal, mapelVal } = getItemsForPdfExport();
+      if (items.length === 0) {
+        Swal.fire('Data Kosong', 'Tidak ada data CP & ATP yang sesuai dengan pilihan Fase/Kelas tersebut.', 'warning');
+        return;
+      }
+      document.getElementById('printSheetArea').innerHTML = buildOfficialDocumentHtml(items, labelScope, semVal, mapelVal);
+      closeModal('printPdfModal');
+      setTimeout(() => window.print(), 250);
+    }
+
+    function executeExportWord() {
+      const { items, labelScope, semVal, mapelVal } = getItemsForPdfExport();
+      if (items.length === 0) {
+        Swal.fire('Data Kosong', 'Tidak ada data CP & ATP yang sesuai dengan pilihan Fase/Kelas tersebut.', 'warning');
+        return;
+      }
+      const docBody = buildOfficialDocumentHtml(items, labelScope, semVal, mapelVal);
+      const fullHtml =
+        `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>` +
+        `<head><meta charset='utf-8'><title>CP ATP KKGMI Surabaya 10</title></head><body>${docBody}</body></html>`;
+      const blob = new Blob(['\ufeff', fullHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `CP_ATP_KKGMI10_${labelScope.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      closeModal('printPdfModal');
+    }
+
+    /* =========================================================================
+       5. KOMPRESI FOTO OTOMATIS DI BROWSER & UPLOAD KE GOOGLE DRIVE
+       ========================================================================= */
+    function compressImageFile(file, maxDim = 320, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const approxBytes = Math.round((dataUrl.length * 3) / 4);
+            resolve({
+              base64: dataUrl,
+              mime: 'image/jpeg',
+              sizeKb: Math.max(1, Math.round(approxBytes / 1024))
+            });
+          };
+          img.onerror = () => reject(new Error('Gagal membaca berkas gambar.'));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error('Gagal membuka file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProfilePhotoSelected(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const origKb = Math.max(1, Math.round(file.size / 1024));
+      try {
+        const compressed = await compressImageFile(file, 320, 0.72);
+        state.pendingCompressedPhoto = compressed;
+        document.getElementById('profPreviewImg').src = compressed.base64;
+        document.getElementById('profCompressInfo').innerHTML =
+          `<span class="text-madrasah-700 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Terkompres otomatis:</span> ` +
+          `dari <strong>${origKb} KB</strong> menjadi <strong>${compressed.sizeKb} KB</strong>. Klik <em>Simpan Perubahan Profil</em> atau <em>Unggah Foto Sekarang</em>.`;
+        document.getElementById('profQuickUploadBtn').classList.remove('hidden');
+      } catch (err) {
+        Swal.fire('Gagal Memproses Foto', err.message, 'error');
+      }
+    }
+
+    async function uploadProfilePhotoNow() {
+      if (!state.pendingCompressedPhoto) return;
+      const btn = document.getElementById('profQuickUploadBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mengunggah...';
+      try {
+        const res = await callApi('uploadProfilePhoto', {
+          token: state.token,
+          foto_base64: state.pendingCompressedPhoto.base64,
+          foto_mime: state.pendingCompressedPhoto.mime
+        });
+        if (res.status === 'success') {
+          state.pendingCompressedPhoto = null;
+          state.currentUser = res.user;
+          localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(res.user));
+          btn.classList.add('hidden');
+          renderDashboardHeaderInfo();
+          await fetchDashboardData();
+          Swal.fire('Foto Diunggah', res.message, 'success');
+        } else {
+          Swal.fire('Gagal Unggah', res.message, 'error');
+        }
+      } catch (err) {
+        Swal.fire('Kesalahan', err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1"></i> Unggah Foto Sekarang';
+      }
+    }
+
+    /* =========================================================================
+       6. LOGIN, DASHBOARD PJ/ADMIN, CRUD CP-ATP, & SARAN ELEMEN 6 EXCEL
+       ========================================================================= */
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi Akun...';
+      try {
+        const res = await callApi('login', { username, password });
+        if (res.status !== 'success') {
+          Swal.fire('Login Gagal', res.message || 'Periksa kembali username dan kata sandi Anda.', 'error');
+          return;
+        }
+        state.token = res.token;
+        state.currentUser = res.user;
+        localStorage.setItem(STORAGE_KEYS.TOKEN, res.token);
+        localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(res.user));
+        document.getElementById('loginPassword').value = '';
+        updateAuthHeaderUI();
+        navigateToDashboard();
+        Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: res.message, showConfirmButton: false, timer: 2500 });
+      } catch (err) {
+        Swal.fire('Gagal Terhubung', err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk Sekarang';
+      }
+    }
+
+    async function fetchDashboardData() {
+      if (!state.token || !state.currentUser) return;
+      renderDashboardHeaderInfo();
+      try {
+        const res = await callApi('getDashboardData', { token: state.token });
+        if (res.status === 'success') {
+          state.currentUser = res.user;
+          localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(res.user));
+          applyPublicDataToState(res);
+          renderDashboardHeaderInfo();
+          if (res.user.role === 'Admin') {
+            state.adminUsers = res.admin_users || [];
+            state.ajuanPjList = res.ajuan_pj || [];
+            state.resetPwdList = res.reset_password || [];
+            renderAdminPanels();
+          }
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderDashboardHeaderInfo() {
+      const u = state.currentUser;
+      if (!u) return;
+      const avatarUrl = u.foto_url || (u.role === 'Admin'
+        ? OFFICIAL_LOGO
+        : `https://ui-avatars.com/api/?name=${encodeURIComponent(u.nama_lengkap)}&background=059669&color=fff`);
+      document.getElementById('dashUserAvatar').src = avatarUrl;
+      if (!state.pendingCompressedPhoto) {
+        document.getElementById('profPreviewImg').src = avatarUrl;
+      }
+      document.getElementById('dashUserName').textContent = u.nama_lengkap;
+      document.getElementById('dashUserMadrasah').textContent = `${u.madrasah} • WA: ${u.no_wa}`;
+
+      const isAdmin = u.role === 'Admin';
+      const roleBadge = document.getElementById('dashUserRoleBadge');
+      roleBadge.textContent = isAdmin ? 'Super Admin KKGMI 10' : 'PJ / Koordinator Mapel';
+      roleBadge.className = isAdmin
+        ? 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800'
+        : 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-madrasah-800';
+
+      document.getElementById('dashAllowedScopeText').textContent = isAdmin
+        ? 'SELURUH MAPEL (12 MAPEL) & SELURUH KELAS (1–6)'
+        : `${u.mapel_ampu} • Kelas ${u.kelas_ampu}`;
+
+      document.querySelectorAll('.admin-only-tab').forEach(el => el.classList.toggle('hidden', !isAdmin));
+      document.getElementById('profUsername').value = u.username;
+      document.getElementById('profRoleScope').value = isAdmin ? 'Admin (Semua Mapel & Kelas)' : `PJ (${u.mapel_ampu} — Kelas ${u.kelas_ampu})`;
+      document.getElementById('profNama').value = u.nama_lengkap;
+      document.getElementById('profMadrasah').value = u.madrasah;
+      document.getElementById('profWa').value = u.no_wa;
+      renderDashboardCpAtp();
+    }
+
+    function switchDashTab(tabName) {
+      document.querySelectorAll('.dash-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.dash-tab-btn').forEach(b => {
+        b.classList.remove('bg-madrasah-600', 'text-white', 'shadow-sm');
+        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      });
+      const panel = document.getElementById(`dashTab-${tabName}`);
+      const btn = document.getElementById(`tabBtn-${tabName}`);
+      if (panel) panel.classList.remove('hidden');
+      if (btn) {
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        btn.classList.add('bg-madrasah-600', 'text-white', 'shadow-sm');
+      }
+    }
+
+    function canCurrentUserManageRow(item) {
+      const u = state.currentUser;
+      if (!u) return false;
+      if (u.role === 'Admin') return true;
+      const allowedMapels = String(u.mapel_ampu || '').split(',').map(s => s.trim().toLowerCase());
+      const allowedKelas = String(u.kelas_ampu || '').split(',').map(s => s.trim());
+      return (allowedMapels.includes('all') || allowedMapels.includes(String(item.mapel).trim().toLowerCase())) &&
+             (allowedKelas.includes('ALL') || allowedKelas.includes(String(item.kelas).trim()));
+    }
+
+    function renderDashboardCpAtp() {
+      const scope = document.getElementById('dashFilterScope').value;
+      const kelasVal = document.getElementById('dashFilterKelas').value;
+      const semVal = document.getElementById('dashFilterSemester').value;
+      const mapelVal = document.getElementById('dashFilterMapel').value;
+      const q = document.getElementById('dashFilterSearch').value.toLowerCase().trim();
+      const isAdmin = state.currentUser && state.currentUser.role === 'Admin';
+
+      const rows = state.cpAtpList.filter(item => {
+        if (scope === 'MINE' && !canCurrentUserManageRow(item)) return false;
+        if (kelasVal !== 'ALL' && String(item.kelas) !== String(kelasVal)) return false;
+        if (semVal !== 'ALL' && String(item.semester || 'Ganjil').toLowerCase() !== semVal.toLowerCase()) return false;
+        if (mapelVal !== 'ALL' && item.mapel !== mapelVal) return false;
+        if (q) {
+          const hay = `${item.mapel} ${item.elemen} ${item.materi_pokok} ${item.bab_buku} ${item.nama_penulis}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => Number(a.kelas) - Number(b.kelas) || a.mapel.localeCompare(b.mapel));
+
+      const container = document.getElementById('dashCpAtpList');
+      if (rows.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">Belum ada data CP & ATP pada filter ini. Klik <strong>"Input CP & ATP Baru"</strong> untuk menambahkan.</div>`;
+        return;
+      }
+
+      container.innerHTML = rows.map(item => {
+        const editable = canCurrentUserManageRow(item);
+        const atpList = splitAtpBullets(item.alur_tujuan_pembelajaran);
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border ${editable ? 'border-emerald-200 bg-white' : 'border-slate-200 bg-slate-50/70'} space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-madrasah-600 text-white">${escapeHtml(item.fase)} • Kls ${escapeHtml(item.kelas)}</span>
+                <span class="px-2 py-1 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">Sem. ${escapeHtml(item.semester || 'Ganjil')}</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-800">${escapeHtml(item.mapel)}</span>
+                <span class="px-2 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(item.status_validasi)}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${isAdmin ? `<button type="button" onclick="adminToggleValidasi('${escapeJs(item.id_cpatp)}', '${item.status_validasi === 'Tervalidasi' ? 'Menunggu Review' : 'Tervalidasi'}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200"><i class="fa-solid fa-check-double mr-1"></i>${item.status_validasi === 'Tervalidasi' ? 'Batalkan Validasi' : 'Validasi'}</button>` : ''}
+                ${editable
+                  ? `<button type="button" onclick="openCpAtpFormModal('${escapeJs(item.id_cpatp)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button><button type="button" onclick="confirmDeleteCpAtp('${escapeJs(item.id_cpatp)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200"><i class="fa-solid fa-trash mr-1"></i>Hapus</button>`
+                  : `<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 text-slate-600"><i class="fa-solid fa-lock mr-1"></i>Di Luar Wewenang Mapel/Kelas Anda</span>`
+                }
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-madrasah-700">Elemen: ${escapeHtml(item.elemen)} (${escapeHtml(item.alokasi_jp || '-')}) ${item.materi_pokok ? `• Materi: ${escapeHtml(item.materi_pokok)}` : ''}</div>
+              <div class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(item.bab_buku)}</div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 arabic-support"><strong>CP:</strong> ${escapeHtml(item.capaian_pembelajaran)}</p>
+            <div class="text-xs text-slate-700 space-y-1 arabic-support">
+              <strong>ATP (${atpList.length} butir):</strong>
+              ${atpList.map(b => `<div class="pl-3">• ${escapeHtml(b)}</div>`).join('')}
+            </div>
+            <div class="text-[11px] text-slate-500 pt-1">Penulis: <strong>${escapeHtml(item.nama_penulis)}</strong> (${escapeHtml(item.madrasah_penulis)}) • Diperbarui: ${escapeHtml(item.updated_at)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderElemenSuggestions() {
+      const mapel = document.getElementById('formCpMapel').value;
+      const list = ELEMEN_PER_MAPEL[mapel] || [];
+      const box = document.getElementById('elemenSuggestionsBox');
+      if (list.length === 0) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = `<span class="text-[11px] font-bold text-slate-500">Saran Elemen ${escapeHtml(mapel)}:</span>` +
+        list.map(el => `<button type="button" onclick="document.getElementById('formCpElemen').value='${escapeJs(el)}'" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-madrasah-800 border border-emerald-200 text-[11px] font-bold transition">${escapeHtml(el)}</button>`).join('');
+    }
+
+    function openCpAtpFormModal(editId = '') {
+      const u = state.currentUser;
+      if (!u) return;
+      const isAdmin = u.role === 'Admin';
+      const mapelSelect = document.getElementById('formCpMapel');
+      const kelasSelect = document.getElementById('formCpKelas');
+
+      const allowedMapels = isAdmin
+        ? DAFTAR_12_MAPEL
+        : DAFTAR_12_MAPEL.filter(m => String(u.mapel_ampu).split(',').map(x => x.trim().toLowerCase()).includes(m.toLowerCase()));
+      const allowedKelas = isAdmin
+        ? ['1', '2', '3', '4', '5', '6']
+        : String(u.kelas_ampu).split(',').map(k => k.trim()).filter(Boolean);
+
+      mapelSelect.innerHTML = allowedMapels.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      kelasSelect.innerHTML = allowedKelas.map(k => `<option value="${escapeHtml(k)}">Kelas ${escapeHtml(k)}</option>`).join('');
+      document.getElementById('formCpStatusBox').classList.toggle('hidden', !isAdmin);
+
+      if (editId) {
+        const item = state.cpAtpList.find(x => x.id_cpatp === editId);
+        if (!item) return;
+        document.getElementById('cpAtpModalTitle').textContent = `Edit CP & ATP (${item.id_cpatp})`;
+        document.getElementById('formCpId').value = item.id_cpatp;
+        mapelSelect.value = item.mapel;
+        kelasSelect.value = String(item.kelas);
+        document.getElementById('formCpSemester').value = item.semester || 'Ganjil';
+        document.getElementById('formCpElemen').value = item.elemen;
+        document.getElementById('formCpJp').value = item.alokasi_jp;
+        document.getElementById('formCpMateriPokok').value = item.materi_pokok || '';
+        document.getElementById('formCpBab').value = item.bab_buku;
+        document.getElementById('formCpText').value = item.capaian_pembelajaran;
+        document.getElementById('formAtpText').value = splitAtpBullets(item.alur_tujuan_pembelajaran).join('\n');
+        document.getElementById('formCpP5').value = item.nilai_p5_ppra || '';
+        if (isAdmin) document.getElementById('formCpStatus').value = item.status_validasi || 'Tervalidasi';
+      } else {
+        document.getElementById('cpAtpModalTitle').textContent = 'Tambah CP, ATP & Distribusi Materi Baru';
+        document.getElementById('cpAtpForm').reset();
+        document.getElementById('formCpId').value = '';
+        if (allowedMapels.length > 0) mapelSelect.value = allowedMapels[0];
+        if (allowedKelas.length > 0) kelasSelect.value = allowedKelas[0];
+        document.getElementById('formCpSemester').value = 'Ganjil';
+      }
+
+      renderElemenSuggestions();
+      updateFormAutoFase();
+      openModal('cpAtpFormModal');
+    }
+
+    function updateFormAutoFase() {
+      document.getElementById('formCpFase').value = getFaseByKelasClient(document.getElementById('formCpKelas').value);
+    }
+
+    async function handleSaveCpAtpSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveCpAtpBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+
+      const atpRawLines = document.getElementById('formAtpText').value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .join(' | ');
+
+      const payload = {
+        id_cpatp: document.getElementById('formCpId').value,
+        mapel: document.getElementById('formCpMapel').value,
+        kelas: document.getElementById('formCpKelas').value,
+        semester: document.getElementById('formCpSemester').value,
+        elemen: document.getElementById('formCpElemen').value.trim(),
+        alokasi_jp: document.getElementById('formCpJp').value.trim(),
+        materi_pokok: document.getElementById('formCpMateriPokok').value.trim(),
+        bab_buku: document.getElementById('formCpBab').value.trim(),
+        capaian_pembelajaran: document.getElementById('formCpText').value.trim(),
+        alur_tujuan_pembelajaran: atpRawLines,
+        nilai_p5_ppra: document.getElementById('formCpP5').value.trim(),
+        status_validasi: document.getElementById('formCpStatus').value
+      };
+
+      try {
+        const res = await callApi('saveCpAtp', { token: state.token, payload });
+        if (res.status === 'success') {
+          closeModal('cpAtpFormModal');
+          await fetchDashboardData();
+          Swal.fire('Berhasil Disimpan', res.message, 'success');
+        } else {
+          Swal.fire('Gagal Menyimpan', res.message, 'error');
+        }
+      } catch (err) {
+        Swal.fire('Kesalahan', err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan CP & ATP';
+      }
+    }
+
+    async function confirmDeleteCpAtp(idCpAtp) {
+      const conf = await Swal.fire({
+        title: 'Hapus Data CP & ATP?',
+        text: `Dokumen ${idCpAtp} akan dihapus permanen.`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e11d48',
+        confirmButtonText: 'Ya, Hapus',
+        cancelButtonText: 'Batal'
+      });
+      if (!conf.isConfirmed) return;
+      try {
+        const res = await callApi('deleteCpAtp', { token: state.token, id_cpatp: idCpAtp });
+        if (res.status === 'success') {
+          await fetchDashboardData();
+          Swal.fire('Terhapus', res.message, 'success');
+        } else {
+          Swal.fire('Gagal', res.message, 'error');
+        }
+      } catch (err) {
+        Swal.fire('Kesalahan', err.message, 'error');
+      }
+    }
+
+    async function adminToggleValidasi(idCpAtp, statusBaru) {
+      try {
+        const res = await callApi('validateCpAtp', {
+          token: state.token,
+          id_cpatp: idCpAtp,
+          status_validasi: statusBaru
+        });
+        if (res.status === 'success') {
+          await fetchDashboardData();
+          Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: res.message, showConfirmButton: false, timer: 2000 });
+        }
+      } catch (err) {
+        Swal.fire('Kesalahan', err.message, 'error');
+      }
+    }
+
+    /* =========================================================================
+       7. PROFIL, AJUAN PJ, RESET PASSWORD, & MANAJEMEN ADMIN
+       ========================================================================= */
+    async function handleProfileSave(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveProfileBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Menyimpan...';
+      const payload = {
+        nama_lengkap: document.getElementById('profNama').value.trim(),
+        madrasah: document.getElementById('profMadrasah').value.trim(),
+        no_wa: document.getElementById('profWa').value.trim(),
+        password_baru: document.getElementById('profPasswordBaru').value.trim(),
+        foto_base64: state.pendingCompressedPhoto ? state.pendingCompressedPhoto.base64 : '',
+        foto_mime: state.pendingCompressedPhoto ? state.pendingCompressedPhoto.mime : ''
+      };
+      try {
+        const res = await callApi('updateProfile', { token: state.token, payload });
+        if (res.status === 'success') {
+          state.pendingCompressedPhoto = null;
+          state.token = res.token;
+          state.currentUser = res.user;
+          localStorage.setItem(STORAGE_KEYS.TOKEN, res.token);
+          localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(res.user));
+          document.getElementById('profPasswordBaru').value = '';
+          document.getElementById('profQuickUploadBtn').classList.add('hidden');
+          updateAuthHeaderUI();
+          await fetchDashboardData();
+          Swal.fire('Profil Diperbarui', res.message, 'success');
+        } else {
+          Swal.fire('Gagal', res.message, 'error');
+        }
+      } catch (err) {
+        Swal.fire('Kesalahan', err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Perubahan Profil & Foto';
+      }
+    }
+
+    function openAjuanPjModal() { openModal('ajuanPjModal'); }
+    function openResetPasswordModal() { openModal('resetPasswordModal'); }
+
+    async function handleAjuanPjSubmit(e) {
+      e.preventDefault();
+      const checkedKelas = Array.from(document.querySelectorAll('input[name="ajuKelasItem"]:checked')).map(c => c.value);
+      if (checkedKelas.length === 0) {
+        Swal.fire('Pilih Kelas', 'Centang minimal satu jenjang kelas yang Anda ampu.', 'warning');
+        return;
+      }
+      const payload = {
+        nama_lengkap: document.getElementById('ajuNama').value.trim(),
+        madrasah: document.getElementById('ajuMadrasah').value.trim(),
+        no_wa: document.getElementById('ajuWa').value.trim(),
+        username_usulan: document.getElementById('ajuUsername').value.trim(),
+        password_usulan: document.getElementById('ajuPassword').value.trim(),
+        mapel_ajuan: document.getElementById('ajuMapel').value,
+        kelas_ajuan: checkedKelas.join(','),
+        alasan_pengalaman: document.getElementById('ajuAlasan').value.trim()
+      };
+      try {
+        const res = await callApi('submitAjuanPj', { payload });
+        if (res.status === 'success') {
+          closeModal('ajuanPjModal');
+          e.target.reset();
+          Swal.fire('Ajuan Terkirim', res.message, 'success');
+        } else {
+          Swal.fire('Gagal Mengirim Ajuan', res.message, 'error');
+        }
+      } catch (err) {
+        Swal.fire('Kesalahan', err.message, 'error');
+      }
+    }
+
+    async function handleResetPasswordSubmit(e) {
+      e.preventDefault();
+      const payload = {
+        username: document.getElementById('rstUsername').value.trim(),
+        no_wa: document.getElementById('rstWa').value.trim(),
+        madrasah: document.getElementById('rstMadrasah').value.trim(),
+        password_baru_usulan: document.getElementById('rstNewPwd').value.trim()
+      };
+      try {
+        const res = await callApi('requestResetPassword', { payload });
+        if (res.status === 'success') {
+          closeModal('resetPasswordModal');
+          e.target.reset();
+          Swal.fire('Reset Password Diproses', res.message, 'success');
+        } else {
+          Swal.fire('Gagal Reset Password', res.message, 'error');
+        }
+      } catch (err) {
+        Swal.fire('Kesalahan', err.message, 'error');
+      }
+    }
+
+    function renderAdminPanels() {
+      document.getElementById('adminUsersList').innerHTML = state.adminUsers.map(u => `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm text-slate-900">${escapeHtml(u.nama_lengkap)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.status === 'Aktif' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${escapeHtml(u.status)}</span>
+            </div>
+            <div class="text-xs text-slate-500">@${escapeHtml(u.username)} • ${escapeHtml(u.madrasah)} • WA: ${escapeHtml(u.no_wa)}</div>
+            <div class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg inline-block mt-1">
+              ${escapeHtml(u.role)}: ${escapeHtml(u.mapel_ampu)} (Kelas ${escapeHtml(u.kelas_ampu)})
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/70">
+            <button type="button" onclick="openAdminUserModal('${escapeJs(u.id_user)}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">Edit & Batasi Akses</button>
+            ${u.id_user !== 'USR-001' ? `<button type="button" onclick="adminDeleteUser('${escapeJs(u.id_user)}', '${escapeJs(u.nama_lengkap)}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100">Hapus</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const pendingAjuan = state.ajuanPjList.filter(a => a.status_ajuan === 'Menunggu');
+      const pendingReset = state.resetPwdList.filter(r => r.status_reset.includes('Menunggu'));
+      const totalPending = pendingAjuan.length + pendingReset.length;
+      const badge = document.getElementById('adminBadgeCount');
+      badge.textContent = totalPending;
+      badge.classList.toggle('hidden', totalPending === 0);
+
+      document.getElementById('adminAjuanList').innerHTML = state.ajuanPjList.length === 0
+        ? '<p class="text-xs text-slate-500">Belum ada ajuan PJ masuk.</p>'
+        : state.ajuanPjList.map(a => `
+          <div class="p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2"><strong class="text-sm text-slate-900">${escapeHtml(a.nama_lengkap)}</strong><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100">${escapeHtml(a.status_ajuan)}</span></div>
+              <div class="text-xs text-slate-600">${escapeHtml(a.madrasah)} • WA: ${escapeHtml(a.no_wa)} • Username: @${escapeHtml(a.username_usulan)}</div>
+              <div class="text-xs font-bold text-madrasah-700">Ajuan: ${escapeHtml(a.mapel_ajuan)} (Kelas ${escapeHtml(a.kelas_ajuan)})</div>
+              <p class="text-xs text-slate-500 italic">"${escapeHtml(a.alasan_pengalaman)}"</p>
+            </div>
+            ${a.status_ajuan === 'Menunggu' ? `<div class="flex gap-2 shrink-0"><button type="button" onclick="adminProcessAjuan('${escapeJs(a.id_ajuan)}', 'Disetujui')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Setujui & Buat Akun</button><button type="button" onclick="adminProcessAjuan('${escapeJs(a.id_ajuan)}', 'Ditolak')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Tolak</button></div>` : ''}
+          </div>
+        `).join('');
+
+      document.getElementById('adminResetList').innerHTML = state.resetPwdList.length === 0
+        ? '<p class="text-xs text-slate-500">Belum ada riwayat reset password.</p>'
+        : state.resetPwdList.map(r => `
+          <div class="p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">@${escapeHtml(r.username)} • WA: ${escapeHtml(r.no_wa)}</div>
+              <div class="text-xs text-slate-600">Status: <strong>${escapeHtml(r.status_reset)}</strong> — ${escapeHtml(r.catatan_admin)}</div>
+            </div>
+            ${r.status_reset.includes('Menunggu') ? `<div class="flex gap-2 shrink-0"><button type="button" onclick="adminProcessReset('${escapeJs(r.id_reset)}', 'Disetujui')" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Setujui Sandi Baru</button><button type="button" onclick="adminProcessReset('${escapeJs(r.id_reset)}', 'Ditolak')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Tolak</button></div>` : ''}
+          </div>
+        `).join('');
+
+      document.getElementById('setNamaPortal').value = state.settings.nama_portal || '';
+      document.getElementById('setSubjudulPortal').value = state.settings.subjudul_portal || '';
+      document.getElementById('setLogoUrl').value = state.settings.logo_url || OFFICIAL_LOGO;
+      document.getElementById('setTahunPelajaran').value = state.settings.tahun_pelajaran || '2027/2028';
+      document.getElementById('setRegulasi').value = state.settings.regulasi_acuan || '';
+      document.getElementById('setModeReset').value = state.settings.mode_reset_password || 'OTOMATIS_WA';
+      document.getElementById('setWaAdmin').value = state.settings.wa_admin || '';
+    }
+
+    function openAdminUserModal(idUser = '') {
+      if (idUser) {
+        const u = state.adminUsers.find(x => x.id_user === idUser);
+        if (!u) return;
+        document.getElementById('adminUserModalTitle').textContent = `Edit Akun (${u.id_user})`;
+        document.getElementById('admUsrId').value = u.id_user;
+        document.getElementById('admUsrUsername').value = u.username;
+        document.getElementById('admUsrPassword').value = u.password;
+        document.getElementById('admUsrNama').value = u.nama_lengkap;
+        document.getElementById('admUsrMadrasah').value = u.madrasah;
+        document.getElementById('admUsrWa').value = u.no_wa;
+        document.getElementById('admUsrRole').value = u.role;
+        document.getElementById('admUsrStatus').value = u.status;
+        document.getElementById('admUsrMapel').value = u.mapel_ampu;
+        document.getElementById('admUsrKelas').value = u.kelas_ampu;
+      } else {
+        document.getElementById('adminUserModalTitle').textContent = 'Tambah Akun PJ / Koordinator Baru';
+        document.getElementById('admUsrId').value = '';
+        document.getElementById('admUsrUsername').value = '';
+        document.getElementById('admUsrPassword').value = '';
+        document.getElementById('admUsrNama').value = '';
+        document.getElementById('admUsrMadrasah').value = '';
+        document.getElementById('admUsrWa').value = '';
+        document.getElementById('admUsrRole').value = 'PJ';
+        document.getElementById('admUsrStatus').value = 'Aktif';
+        document.getElementById('admUsrMapel').value = '';
+        document.getElementById('admUsrKelas').value = '1,2,3,4,5,6';
+      }
+      openModal('adminUserModal');
+    }
+
+    async function handleAdminSaveUserSubmit(e) {
+      e.preventDefault();
+      const payload = {
+        id_user: document.getElementById('admUsrId').value,
+        username: document.getElementById('admUsrUsername').value.trim(),
+        password: document.getElementById('admUsrPassword').value.trim(),
+        nama_lengkap: document.getElementById('admUsrNama').value.trim(),
+        madrasah: document.getElementById('admUsrMadrasah').value.trim(),
+        no_wa: document.getElementById('admUsrWa').value.trim(),
+        role: document.getElementById('admUsrRole').value,
+        status: document.getElementById('admUsrStatus').value,
+        mapel_ampu: document.getElementById('admUsrMapel').value.trim(),
+        kelas_ampu: document.getElementById('admUsrKelas').value.trim()
+      };
+      try {
+        const res = await callApi('adminSaveUser', { token: state.token, payload });
+        if (res.status === 'success') {
+          closeModal('adminUserModal');
+          await fetchDashboardData();
+          Swal.fire('Berhasil', res.message, 'success');
+        } else {
+          Swal.fire('Gagal', res.message, 'error');
+        }
+      } catch (err) {
+        Swal.fire('Kesalahan', err.message, 'error');
+      }
+    }
+
+    async function adminDeleteUser(idUser, nama) {
+      const conf = await Swal.fire({
+        title: `Hapus Akun ${nama}?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e11d48',
+        confirmButtonText: 'Hapus Akun'
+      });
+      if (!conf.isConfirmed) return;
+      const res = await callApi('adminDeleteUser', { token: state.token, id_user: idUser });
+      if (res.status === 'success') {
+        await fetchDashboardData();
+        Swal.fire('Terhapus', res.message, 'success');
+      }
+    }
+
+    async function adminProcessAjuan(idAjuan, keputusan) {
+      const res = await callApi('processAjuanPj', { token: state.token, id_ajuan: idAjuan, keputusan });
+      if (res.status === 'success') {
+        await fetchDashboardData();
+        Swal.fire('Diproses', res.message, 'success');
+      }
+    }
+
+    async function adminProcessReset(idReset, keputusan) {
+      const res = await callApi('processResetPassword', { token: state.token, id_reset: idReset, keputusan });
+      if (res.status === 'success') {
+        await fetchDashboardData();
+        Swal.fire('Diproses', res.message, 'success');
+      }
+    }
+
+    async function handleAdminSettingsSave(e) {
+      e.preventDefault();
+      const payload = {
+        nama_portal: document.getElementById('setNamaPortal').value.trim(),
+        subjudul_portal: document.getElementById('setSubjudulPortal').value.trim(),
+        logo_url: document.getElementById('setLogoUrl').value.trim(),
+        tahun_pelajaran: document.getElementById('setTahunPelajaran').value.trim(),
+        regulasi_acuan: document.getElementById('setRegulasi').value.trim(),
+        mode_reset_password: document.getElementById('setModeReset').value,
+        wa_admin: document.getElementById('setWaAdmin').value.trim()
+      };
+      const res = await callApi('adminUpdateSettings', { token: state.token, payload });
+      if (res.status === 'success') {
+        await fetchDashboardData();
+        Swal.fire('Tersimpan', res.message, 'success');
+      }
+    }
+
+    /* =========================================================================
+       8. UTILITAS UMUM
+       ========================================================================= */
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function togglePasswordField(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const ico = document.getElementById(iconId);
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        ico.className = 'fa-solid fa-eye-slash';
+      } else {
+        inp.type = 'password';
+        ico.className = 'fa-solid fa-eye';
+      }
+    }
+
+    function getFaseByKelasClient(k) {
+      const n = parseInt(k, 10);
+      if (n === 1 || n === 2) return 'Fase A';
+      if (n === 3 || n === 4) return 'Fase B';
+      if (n === 5 || n === 6) return 'Fase C';
+      return 'Fase A';
+    }
+
+    function getKelasRangeByFase(fase) {
+      if (fase === 'Fase A') return 'Kelas 1 dan Kelas 2';
+      if (fase === 'Fase B') return 'Kelas 3 dan Kelas 4';
+      if (fase === 'Fase C') return 'Kelas 5 dan Kelas 6';
+      return 'Kelas 1 – 6';
+    }
+
+    function splitAtpBullets(raw) {
+      if (!raw) return [];
+      return String(raw).split(/\s*\|\s*|\n+/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function normalizeWaClient(wa) {
+      let d = String(wa || '').replace(/[^0-9]/g, '');
+      if (!d) return '';
+      if (d.startsWith('0')) d = '62' + d.slice(1);
+      else if (d.startsWith('8')) d = '62' + d;
+      return d;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>
