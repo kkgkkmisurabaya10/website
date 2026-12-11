@@ -136,6 +136,17 @@
 
   <!-- AREA DOKUMEN CETAK PDF RESMI (HANYA MUNCUL SAAT PRINT / SAVE AS PDF) -->
   <div id="printSheetArea"></div>
+  <!-- GLOBAL LOADING OVERLAY -->
+  <div id="globalLoaderOverlay" class="hidden fixed inset-0 z-[9999] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl px-7 py-6 shadow-2xl border border-emerald-100 max-w-xs w-full text-center space-y-3">
+      <div class="relative w-14 h-14 mx-auto flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-4 border-emerald-100 border-t-madrasah-600 animate-spin"></div>
+        <img src="https://lh3.googleusercontent.com/d/1JLOmiT6HxduFSEbib6VFmLuqEfga5DOc" alt="Loading" class="w-8 h-8 object-contain rounded-full" onerror="this.style.display='none'" />
+      </div>
+      <div class="text-sm font-extrabold text-slate-900">Mohon Tunggu Sebentar</div>
+      <p id="globalLoaderText" class="text-xs font-medium text-slate-500">Memproses permintaan Anda...</p>
+    </div>
+  </div>
 
   <!-- MAIN APPLICATION SHELL -->
   <div id="appShell" class="min-h-screen flex flex-col">
@@ -1028,10 +1039,13 @@
           <textarea id="ajuAlasan" rows="2" required placeholder="Tuliskan pengalaman mengajar mapel atau menyusun soal/modul..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></textarea>
         </div>
 
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('ajuanPjModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">Batal</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-extrabold">
-            <i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Ajuan PJ
+        <div class="flex flex-col sm:flex-row justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('ajuanPjModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold">Batal</button>
+          <button type="button" onclick="sendAjuanPjToWaAdmin()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp text-base"></i> Kirim ke WA Admin (085895283075)
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-paper-plane"></i> Simpan & Ajukan
           </button>
         </div>
       </form>
@@ -1068,10 +1082,13 @@
           <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Baru yang Diinginkan *</label>
           <input id="rstNewPwd" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('resetPasswordModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">Batal</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold">
-            <i class="fa-solid fa-key mr-1.5"></i> Proses Reset Sandi
+        <div class="flex flex-col sm:flex-row justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('resetPasswordModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold">Batal</button>
+          <button type="button" onclick="sendResetPwdToWaAdmin()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp text-base"></i> Konfirmasi WA (085895283075)
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-key"></i> Proses Reset Sandi
           </button>
         </div>
       </form>
@@ -1386,21 +1403,61 @@
     /* =========================================================================
        2. KOMUNIKASI API DENGAN GOOGLE APPS SCRIPT (Code.gs)
        ========================================================================= */
-    async function callApi(action, payloadObj = {}) {
+const ADMIN_WA_NUMBER = '6285895283075';
+
+    function showLoadingOverlay(text = 'Memproses data...') {
+      const overlay = document.getElementById('globalLoaderOverlay');
+      const label = document.getElementById('globalLoaderText');
+      if (label) label.textContent = text;
+      if (overlay) overlay.classList.remove('hidden');
+    }
+
+    function hideLoadingOverlay() {
+      const overlay = document.getElementById('globalLoaderOverlay');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    async function callApi(action, payloadObj = {}, loadingText = '') {
       if (!API_URL || API_URL.includes('GANTI_DENGAN_URL')) {
-        throw new Error('URL Web App Apps Script (API_URL) belum diisi di dalam file index.html.');
+        throw new Error('URL API belum diisi di dalam file index.html.');
       }
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(Object.assign({ action: action }, payloadObj))
-      });
-      const data = await res.json();
-      if (data.code === 'UNAUTHORIZED') {
-        handleLogout();
-        throw new Error(data.message || 'Sesi berakhir. Silakan login kembali.');
+
+      if (loadingText) showLoadingOverlay(loadingText);
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(Object.assign({ action: action }, payloadObj))
+        });
+
+        const rawText = await res.text();
+        const trimmed = rawText.trim();
+
+        // Deteksi jika server membalas HTML (404 GitHub Pages atau izin Apps Script)
+        if (trimmed.startsWith('<')) {
+          if (res.status === 404) {
+            throw new Error('Endpoint API (/siapterbitbuku/api) belum aktif di Cloudflare Workers Routes. Silakan cek menu Workers Routes pada domain kkgmisurabaya10.com.');
+          }
+          throw new Error('Server mengembalikan halaman HTML (bukan JSON). Pastikan Deployment Apps Script berakses "Siapa saja (Anyone)" dan URL di Worker sudah benar.');
+        }
+
+        let data;
+        try {
+          data = JSON.parse(trimmed);
+        } catch (parseErr) {
+          throw new Error('Respons server tidak valid: ' + trimmed.slice(0, 120));
+        }
+
+        if (data.code === 'UNAUTHORIZED') {
+          handleLogout();
+          throw new Error(data.message || 'Sesi berakhir. Silakan login kembali.');
+        }
+
+        return data;
+      } finally {
+        if (loadingText) hideLoadingOverlay();
       }
-      return data;
     }
 
     async function loadPublicData(showToast = false) {
@@ -1411,7 +1468,7 @@
         } catch (e) {}
       }
       try {
-        const res = await callApi('getPublicData');
+        const res = await callApi('getPublicData', {}, state.cpAtpList.length === 0 ? 'Memuat katalog CP & ATP...' : '');
         if (res.status === 'success') {
           localStorage.setItem(STORAGE_KEYS.PUBLIC_CACHE, JSON.stringify(res));
           applyPublicDataToState(res);
@@ -1985,7 +2042,7 @@
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi Akun...';
       try {
-        const res = await callApi('login', { username, password });
+        const res = await callApi('login', { username, password }, 'Memverifikasi akun login...');
         if (res.status !== 'success') {
           Swal.fire('Login Gagal', res.message || 'Periksa kembali username dan kata sandi Anda.', 'error');
           return;
@@ -2010,7 +2067,7 @@
       if (!state.token || !state.currentUser) return;
       renderDashboardHeaderInfo();
       try {
-        const res = await callApi('getDashboardData', { token: state.token });
+        const res = await callApi('getDashboardData', { token: state.token }, 'Memuat ruang kerja & data terbaru...');
         if (res.status === 'success') {
           state.currentUser = res.user;
           localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(res.user));
@@ -2239,7 +2296,7 @@
       };
 
       try {
-        const res = await callApi('saveCpAtp', { token: state.token, payload });
+        const res = await callApi('saveCpAtp', { token: state.token, payload }, 'Menyimpan CP, ATP & distribusi materi...');
         if (res.status === 'success') {
           closeModal('cpAtpFormModal');
           await fetchDashboardData();
@@ -2312,7 +2369,7 @@
         foto_mime: state.pendingCompressedPhoto ? state.pendingCompressedPhoto.mime : ''
       };
       try {
-        const res = await callApi('updateProfile', { token: state.token, payload });
+        const res = await callApi('updateProfile', { token: state.token, payload }, 'Menyimpan profil & foto terkompres...');
         if (res.status === 'success') {
           state.pendingCompressedPhoto = null;
           state.token = res.token;
